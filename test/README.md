@@ -7,8 +7,8 @@ Test scores come from the MuseScore submodule (`git submodule update --init`): t
 |---|---|---|
 | `npm test` | library: reading, layout, drawing, SVG, font fallback, regressions | submodule |
 | `npm run test:e2e` | web viewer in headless Chrome | Google Chrome (`CHROME_PATH` for another binary) |
-| `npm run compare:all` | every page against MuseScore 4.7.5, compared with `test/compare-baseline.csv` | MuseScore 4.7.5 app |
-| `npm run compare -- <file>` | one score against MuseScore, with diff images (red = only MuseScore, blue = only port) | MuseScore 4.7.5 app |
+| `npm run compare:all` | every page against MuseScore 4.7.7, compared with `test/compare-baseline.csv` | MuseScore 4.7.7 app |
+| `npm run compare -- <file>` | one score against MuseScore, with diff images (red = only MuseScore, blue = only port) | MuseScore 4.7.7 app |
 
 ## Library (`npm test`)
 
@@ -60,7 +60,7 @@ these tests run for the viewer and the editor. Covers:
 
 ## Comparison with MuseScore (`npm run compare:all`)
 
-Renders every score with MuseScore 4.7.5 (`/Applications/MuseScore 4.app`) and the port at 50 DPI and measures
+Renders every score with MuseScore 4.7.7 (`/Applications/MuseScore 4.app`) and the port at 50 DPI and measures
 the share of ink pixels that differ per page. A page more than 0.5 percentage points worse than in
 `test/compare-baseline.csv` is a regression (exit code 1). After intended changes:
 `npm run compare:all -- --update-baseline`. Investigate single elements by comparing with MuseScore's SVG export

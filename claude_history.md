@@ -2093,7 +2093,7 @@
 
 - Submodule `MuseScore` on v4.7.7 (b750c43; 263 commits since v4.7.5, mostly the musescore.com "convert file to score"
   flow, toasts, VST/MuseSampler, CI). The vtest scores, styles, fonts and the soundfont did not change
-  (SOUNDFONT_CDN_URL stays on v4.7.5: the same file, so a cached copy stays valid).
+  (SOUNDFONT_CDN_URL stayed on v4.7.5 at first; it now follows the reference version, see below).
 - Writer: programVersion 4.7.7 / programRevision b750c43 (file version stays 4.70); About dialog, PDF creator, docs.
 - Regenerated: instrument templates (new `acoustic-bass-guitar` and `double-bass-plucked`; `acoustic-bass` has no
   names any more and so is left out of the instrument list like in InstrumentsRepository; euphonium range 34-74),
@@ -2120,3 +2120,27 @@
 - Note: the app installed at /Applications/MuseScore 4.app is 4.6.5, so the tests and tools that run `mscore`
   (midiexport `writeMidi like MuseScore`, compare:*) compare with 4.6.5 output; guitarBend-1 fails there before and
   after this update.
+
+## 2026-11-28 — One MuseScore version everywhere
+
+- `src/framework/global/appversion.ts` (MUSE_APP_VERSION / MUSE_APP_REVISION / MUSE_APP_TAG, C++
+  application()->version()/revision()) is the only place of the reference version in the code: Writer
+  (programVersion/programRevision, MusicXML <software>), PdfWriter's creator, the About dialog and the soundfont URL of
+  the viewer package (SOUNDFONT_CDN_URL: raw.githubusercontent.com at the reference tag; the browser cache is keyed by
+  the URL, so the soundfont is downloaded once more after a reference update) use it. The copies of the file format
+  version ('4.70' in style.ts, select.ts, read460.ts, writer.ts; 470 in mscloader.ts, Score) use Constants.
+- `npm run update-musescore-version` (tools/update-musescore-version.ts, shared code in tools/musescoreversion.ts):
+  reads the version from MuseScore/version.cmake and the revision of the submodule, writes appversion.ts and replaces
+  the previous version and revision as whole tokens in all text files (tracked and new; not claude_history.md,
+  package-lock.json, scores, data files, fonts' metadata); then lists other MuseScore versions still mentioned, warns
+  when the submodule commit is not tagged with the version, when Constants::MSC_VERSION changed and when the installed
+  MuseScore app has another version. Checked with a simulated 4.7.5 -> 4.7.7 update in a copy of the repository.
+- test/appversion.test.ts: the constants are the submodule's (version.cmake, commit, Constants::MSC_VERSION(_STR) of
+  constants.h), and no file mentions another MuseScore version (`MuseScore x.y.z`, `MuseScore Studio vx.y.z`,
+  `vx.y.z`, `reference x.y.z`, `<programVersion>` with the reference's major version or a later one; versions that
+  code is compatible with, like "4.4.0" alone, are not mentions).
+- The comments and test names that still said 4.7.5 now say 4.7.7 (the tests pass against MuseScore 4.7.7, which is
+  installed now: the MIDI export comparison incl. guitarBend-1, audiosettings.json of instrument-names identical); the
+  OFL.txt of MScoreBC/MScoreTabulature say v4.7.7 (the fonts are identical). Kept: calibration.mscx (a saved score).
+- With MuseScore 4.7.7: compare:all without regressions (mean 3.77% over 867 pages), compare:mscx 807/839 main files
+  and 834/839 styles identical, compare:musicxml 50 identical and 793 identical apart from layout values (of 850).

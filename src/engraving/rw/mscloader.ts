@@ -20,10 +20,11 @@ import { Read302 } from './read302/read302'
 import { Read460 } from './read460/read460'
 import { Sid } from '../style/styledef'
 import { ChordStylePreset } from '../types/types'
+import { Constants } from '../types/constants'
 import { Excerpt } from '../dom/excerpt'
 import type { ReadLinks } from './read460/readcontext'
 
-export const MSC_VERSION = 470
+export const MSC_VERSION = Constants.MSC_VERSION
 
 export class MscLoadError extends Error {}
 

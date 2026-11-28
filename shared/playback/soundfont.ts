@@ -6,6 +6,7 @@
  * package loads it from MuseScore's repository by default (SOUNDFONT_CDN_URL).
  */
 import type { LoadProgress } from './synthesizer'
+import { MUSE_APP_TAG } from '../../src/framework/global/appversion'
 
 export const SOUNDFONT_FILE = 'MS Basic.sf3'
 /** the soundfont served by an app (vite-plugin-sound.ts) at its base URL */
@@ -13,7 +14,7 @@ export function appSoundFontUrl(baseUrl: string): string {
     return `${baseUrl}sound/${encodeURIComponent(SOUNDFONT_FILE)}`
 }
 /** the soundfont in MuseScore's repository at the reference version (raw.githubusercontent.com allows cross-origin requests) */
-export const SOUNDFONT_CDN_URL = `https://raw.githubusercontent.com/musescore/MuseScore/v4.7.5/share/sound/${encodeURIComponent(SOUNDFONT_FILE)}`
+export const SOUNDFONT_CDN_URL = `https://raw.githubusercontent.com/musescore/MuseScore/${MUSE_APP_TAG}/share/sound/${encodeURIComponent(SOUNDFONT_FILE)}`
 const CACHE_NAME = 'musescoreweb-sound-v1'
 
 async function openCache(): Promise<Cache | null> {

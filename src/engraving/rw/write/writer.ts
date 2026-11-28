@@ -28,13 +28,14 @@ import type { Segment } from '../../dom/segment'
 import type { EngravingItem } from '../../dom/engravingitem'
 import type { SelectionFilter } from '../../dom/selectionfilter'
 import { MScore } from '../../dom/mscore'
+import { MUSE_APP_REVISION, MUSE_APP_VERSION } from '../../../framework/global/appversion'
 import { metaTagsToWrite } from '../../dom/scorecomments'
 
-/** the version MuseScore 4.7.7 writes (Constants::MSC_VERSION_STR, application version and revision) */
-export const MSC_VERSION_STR = '4.70'
-export const MSC_VERSION = 470
-export const PROGRAM_VERSION = '4.7.7'
-export const PROGRAM_REVISION = 'b750c43'
+/** the version MuseScore writes (Constants::MSC_VERSION_STR, application()->version() and revision()) */
+export const MSC_VERSION_STR = Constants.MSC_VERSION_STR
+export const MSC_VERSION = Constants.MSC_VERSION
+export const PROGRAM_VERSION = MUSE_APP_VERSION
+export const PROGRAM_REVISION = MUSE_APP_REVISION
 
 /** C++ rw::WriteInOutData (shared between the master score and its excerpts) */
 export class WriteInOutData {

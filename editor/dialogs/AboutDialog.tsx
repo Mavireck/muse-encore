@@ -7,9 +7,10 @@ import { useEffect, useRef } from 'react'
 import { version } from '../../package.json'
 import logoUrl from '../../logo/muse-encore-logo.svg'
 import { arg, qtrc, useLanguage, webtr } from '../i18n'
+import { MUSE_APP_REVISION, MUSE_APP_VERSION } from '../../src/framework/global/appversion'
 
-const REFERENCE_VERSION = '4.7.7'
-const REFERENCE_REVISION = 'b750c43'
+const REFERENCE_VERSION = MUSE_APP_VERSION
+const REFERENCE_REVISION = MUSE_APP_REVISION
 
 export function AboutDialog({ onClose }: { onClose: () => void }): React.JSX.Element {
     useLanguage()

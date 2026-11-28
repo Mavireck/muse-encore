@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// audiosettings.json (ProjectAudioSettings) and the mixer: MuseScore's format (what MuseScore 4.7.5 writes for
+// audiosettings.json (ProjectAudioSettings) and the mixer: MuseScore's format (what MuseScore 4.7.7 writes for
 // instrument-names.mscz), the round trip of what the web does not use, solo/mute.
 import { describe, expect, test } from 'vitest'
 import { strToU8, unzipSync, zipSync } from 'fflate'
@@ -16,7 +16,7 @@ const sortTracks = (json: string): unknown => {
     return o
 }
 
-/** MuseScore 4.7.5: mscore -o out.mscz instrument-names.mscz (the tracks in this order) */
+/** MuseScore 4.7.7: mscore -o out.mscz instrument-names.mscz (the tracks in this order) */
 const MUSESCORE_DEFAULT = {
     activeSoundProfile: 'MuseScore Basic',
     aux: [

@@ -6,6 +6,7 @@
  * Port of src/engraving/style/style.h/.cpp
  */
 
+import { Constants } from '../types/constants'
 import { Color } from '../../framework/draw/types/color'
 import { PointF, ScaleF, SizeF } from '../../framework/draw/types/geometry'
 import { Font, FontType } from '../../framework/draw/types/font'
@@ -30,8 +31,6 @@ import { allTextStyles, textStyle } from './textstyle'
 
 export { Sid }
 
-/** Constants::MSC_VERSION_STR */
-const MSC_VERSION_STR = '4.70'
 
 /**
  * C++ StyleDef::styleValues is in the order of styledef.cpp, which differs from the Sid enum in one place
@@ -239,7 +238,7 @@ export class MStyle {
     /** C++ MStyle::write(IODevice*): the style document (the writer must be empty) */
     write(xml: XmlWriter): boolean {
         xml.startDocument()
-        xml.startElement('museScore', [['version', MSC_VERSION_STR]])
+        xml.startElement('museScore', [['version', Constants.MSC_VERSION_STR]])
         this.save(xml, false)
         xml.endElement()
         return true

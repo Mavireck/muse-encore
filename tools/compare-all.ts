@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  * MuseEncore — port of MuseScore Studio (https://github.com/musescore/MuseScore)
  *
- * Renders many scores with MuseScore 4.7.5 and with this port, and compares every page with the baseline
+ * Renders many scores with MuseScore 4.7.7 and with this port, and compares every page with the baseline
  * (test/compare-baseline.csv): a page that differs more from MuseScore than before is a regression.
  *
  *   npm run compare:all [-- [--out <dir>] [--update-baseline] [files or directories...]]
@@ -82,7 +82,7 @@ for (const [i, file] of files.entries()) {
     try {
         loadScore(readFileSync(file))
     } catch {
-        continue // rejected by MuseScore 4.7.5 too (e.g. too old or too new)
+        continue // rejected by MuseScore 4.7.7 too (e.g. too old or too new)
     }
     try {
         const res = await compareScore(file, outDir, DPI)

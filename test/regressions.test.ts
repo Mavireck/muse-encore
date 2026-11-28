@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Bugs found by comparing real-world scores with MuseScore 4.7.5.
+// Bugs found by comparing real-world scores with MuseScore 4.7.7.
 import { describe, expect, it } from 'vitest'
 import { AccidentalType } from '../src/engraving/dom/accidentaldata'
 import type { Chord } from '../src/engraving/dom/chord'
@@ -158,7 +158,7 @@ describe('regressions', () => {
         const score = await openScore(CHOPIN)
         const firstNumbers = score.pages().flatMap(p => p.systems()).map(s => s.firstMeasure()).filter(m => m)
             .map(m => m!.no() + 1)
-        // MuseScore 4.7.5: systems start with measures 1 4 6 8 10 13 15 17 ... 35 36
+        // MuseScore 4.7.7: systems start with measures 1 4 6 8 10 13 15 17 ... 35 36
         expect(firstNumbers.slice(0, 7)).toEqual([1, 4, 6, 8, 10, 13, 15])
         expect(firstNumbers.slice(-2)).toEqual([35, 36])
     }, 60000)

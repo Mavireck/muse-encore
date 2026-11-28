@@ -10,6 +10,7 @@
  * the UI repaints the selection bounds.
  */
 
+import { Constants } from '../types/constants'
 import { Fraction } from '../types/fraction'
 import { Sid } from '../style/styledef'
 import { INVALID_STRING_INDEX, NoteHeadGroup, VOICES, nidx, staff2track, type staff_idx_t, type track_idx_t, type voice_idx_t } from '../types/types'
@@ -1145,7 +1146,7 @@ export class Selection {
         const staves = this.staffEnd() - this.staffStart()
 
         const staffListAttributes: [string, string | number][] = [
-            ['version', MSC_VERSION_STR],
+            ['version', Constants.MSC_VERSION_STR],
             ['tick', this.tickStart().toString()],
             ['len', ticks.toString()],
             ['staff', this.staffStart()],
@@ -1322,7 +1323,7 @@ export class Selection {
             map.splice(pos, 0, entry)
         }
 
-        xml.startElement('SymbolList', [['version', MSC_VERSION_STR], ['fromtrack', topTrack], ['totrack', bottomTrack]])
+        xml.startElement('SymbolList', [['version', Constants.MSC_VERSION_STR], ['fromtrack', topTrack], ['totrack', bottomTrack]])
 
         // scan the map, outputting elements each with a relative <track> tag on track change,
         // a relative tick and the number of CR segments to skip
@@ -1455,8 +1456,6 @@ export class Selection {
     }
 }
 
-/** Constants::MSC_VERSION_STR (C++ writes "2.00" in test mode) */
-const MSC_VERSION_STR = '4.70'
 
 function hasElementInTrack(startSeg: Segment, endSeg: Segment | null, track: track_idx_t): boolean {
     for (let seg: Segment | null = startSeg; seg && seg !== endSeg; seg = seg.next1MM()) {

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Reading and layout of scores of all file versions; page counts and sizes as in MuseScore 4.7.5.
+// Reading and layout of scores of all file versions; page counts and sizes as in MuseScore 4.7.7.
 import { createCanvas } from '@napi-rs/canvas'
 import { describe, expect, it } from 'vitest'
 import { drawPage, isTwoSided, pageCount, pageSize, scoreTitle } from '../src/index'
 import { DEMOS, TEST_FILES, VTEST, canvasPixels, hasSubmodule, inkDifference, openScore } from './helpers'
 
 describe.skipIf(!hasSubmodule)('rendering', () => {
-    // page counts of MuseScore 4.7.5 (PDF/PNG export)
+    // page counts of MuseScore 4.7.7 (PDF/PNG export)
     it.each([
         [`${DEMOS}/goldberg.mscz`, 119],
         [`${DEMOS}/Amazing_grace.mscz`, 2],

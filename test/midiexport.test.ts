@@ -164,7 +164,7 @@ beforeAll(async () => {
     await initFonts()
 })
 
-describe.skipIf(!hasSubmodule)('MIDI export reference files (MuseScore 4.7.5)', () => {
+describe.skipIf(!hasSubmodule)('MIDI export reference files (MuseScore 4.7.7)', () => {
     // the enabled tests of midiexport_tests.cpp, and the disabled ones whose notes and tempos match (C++: "FIXME: update
     // ref"; not testTimeStretchFermata: its reference has fewer fermatas)
     test.each([
@@ -270,10 +270,10 @@ describe.skipIf(!hasSubmodule)('writeMidi', () => {
     })
 })
 
-// `mscore -o out.mid` (MuseScore 4.7.5 with the default MIDI export settings) for some demo and vtest scores, byte by
+// `mscore -o out.mid` (MuseScore 4.7.7 with the default MIDI export settings) for some demo and vtest scores, byte by
 // byte: choir with lyrics (adeste), piano (Amazing_grace), orchestra with instrument changes (Dawn), pedal, rehearsal
 // marks and tempo texts, capo, guitar bends, drums
-describe.skipIf(!hasSubmodule || !existsSync(MSCORE))('writeMidi like MuseScore 4.7.5', () => {
+describe.skipIf(!hasSubmodule || !existsSync(MSCORE))('writeMidi like MuseScore 4.7.7', () => {
     const out = mkdtempSync(join(tmpdir(), 'midiexport-'))
     test.each([
         `${DEMOS}/adeste.mscx`, `${DEMOS}/Amazing_grace.mscz`, `${DEMOS}/Dawn.mscx`, `${DEMOS}/Fugue_1.mscx`,

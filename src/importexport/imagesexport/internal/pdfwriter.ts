@@ -15,11 +15,12 @@ import { PdfPaintProvider } from '../../../framework/draw/pdfpaintprovider'
 import { fontProvider } from '../../../engraving/infrastructure/engravingcontext'
 import { Paint } from '../../../engraving/rendering/score/paint'
 import { DPI } from '../../../engraving/types/types'
+import { MUSE_APP_VERSION } from '../../../framework/global/appversion'
 import { AbstractNotationWriter, UnitType, type ExportNotation, type NotationWriterOptions } from '../../../project/inotationwriter'
 import type { ImagesExportConfiguration } from './imagesexportconfiguration'
 
 /** the creator of the PDF (C++: "MuseScore Studio Version: " + the version) */
-const PDF_CREATOR = 'MuseEncore (port of MuseScore Studio 4.7.7)'
+const PDF_CREATOR = `MuseEncore (port of MuseScore Studio ${MUSE_APP_VERSION})`
 
 export class PdfWriter extends AbstractNotationWriter {
     constructor(private m_configuration: ImagesExportConfiguration) {

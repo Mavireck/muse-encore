@@ -1,4 +1,4 @@
-MScoreTabulature (mscoreTab.ttf), from MuseScore Studio v4.7.5 (fonts/mscoreTab.ttf)
+MScoreTabulature (mscoreTab.ttf), from MuseScore Studio v4.7.7 (fonts/mscoreTab.ttf)
 Copyright (c) 2012-15, Maurizio M. Gavioli (mmg@vistamaresoft.com),
 with Reserved Font Name MScoreTabulature.
 

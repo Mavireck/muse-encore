@@ -1,4 +1,4 @@
-MScoreBC (mscore-BC.ttf, figured bass), from MuseScore Studio v4.7.5 (fonts/mscore-BC.ttf)
+MScoreBC (mscore-BC.ttf, figured bass), from MuseScore Studio v4.7.7 (fonts/mscore-BC.ttf)
 Copyright (c) 2012-15, Maurizio M. Gavioli (mmg@vistamaresoft.com),
 with Reserved Font Name MScoreBC.
 

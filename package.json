@@ -36,7 +36,8 @@
     "compare:mscx": "tsx tools/compare-mscx.ts",
     "compare:musicxml": "tsx tools/compare-musicxml.ts",
     "roundtrip": "tsx tools/roundtrip.ts",
-    "bump-version": "tsx tools/bump-version.ts"
+    "bump-version": "tsx tools/bump-version.ts",
+    "update-musescore-version": "tsx tools/update-musescore-version.ts"
   },
   "dependencies": {
     "@tensorflow/tfjs": "^4.22.0",

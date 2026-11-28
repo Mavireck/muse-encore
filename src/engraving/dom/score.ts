@@ -228,7 +228,7 @@ export class Score extends EngravingObject {
     protected m_engravingFont: EngravingFont | null = null
     protected m_noteHeadWidth: number | null = null
 
-    protected m_mscVersion = 470
+    protected m_mscVersion: number = Constants.MSC_VERSION
     private m_resetAutoplace = false
     private m_resetCrossBeams = false
     protected m_fileDivision = 480

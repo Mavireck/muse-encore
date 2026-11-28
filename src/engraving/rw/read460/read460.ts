@@ -6,6 +6,7 @@
  * Port of src/engraving/rw/read460/read460.h/.cpp
  */
 
+import { Constants } from '../../types/constants'
 import type { FiguredBass } from '../../dom/figuredbass'
 import { ElementType } from '../../types/types'
 import { Sid } from '../../style/styledef'
@@ -302,7 +303,7 @@ export class Read460 {
                 break
             }
             const version = e.attribute('version', 'NONE')
-            if (version !== MSC_VERSION_STR) {
+            if (version !== Constants.MSC_VERSION_STR) {
                 // C++: LOGD("pasteStaff: bad version") (not checked in test mode)
                 break
             }
@@ -759,7 +760,7 @@ export class Read460 {
                 break
             }
             const version = e.attribute('version', 'NONE')
-            if (version !== MSC_VERSION_STR) {
+            if (version !== Constants.MSC_VERSION_STR) {
                 break
             }
 
@@ -1043,8 +1044,6 @@ export class Read460 {
     }
 }
 
-/** Constants::MSC_VERSION_STR (the clipboard data must have the version of the program) */
-const MSC_VERSION_STR = '4.70'
 
 /** the annotations Read460::pasteStaff reads with Factory::createItemByName */
 const PASTE_STAFF_ANNOTATIONS: ReadonlySet<string> = new Set([

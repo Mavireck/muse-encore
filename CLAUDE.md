@@ -14,18 +14,25 @@ https://pstaender.github.io/muse-encore/); the local checkout directory may stil
 - `./MuseScore` is a git submodule pinned to the reference version v4.7.7
   (`git submodule update --init`; shallow). Read the sources there directly, e.g.
   `MuseScore/src/engraving/rendering/score/chordlayout.cpp`. When updating the reference, move the submodule
-  to the new tag and follow the changes file by file.
+  to the new tag, run `npm run update-musescore-version` and follow the changes file by file.
+- The reference version has one place in the code: `src/framework/global/appversion.ts` (`MUSE_APP_VERSION`,
+  `MUSE_APP_REVISION`, `MUSE_APP_TAG`, C++ `application()->version()/revision()`); code must use these constants,
+  never a version literal (the file format version is `Constants.MSC_VERSION(_STR)`). Comments, docs and tests that
+  name the version write the reference version only (`MuseScore x.y.z`, `vx.y.z`): `npm run update-musescore-version`
+  replaces the previous version and revision with the submodule's everywhere (not in claude_history.md, scores and
+  data files), and test/appversion.test.ts fails when another MuseScore version is mentioned or the constants differ
+  from the submodule.
 - MuseScore 4.7.7 is installed at `/Applications/MuseScore 4.app`; use it to create reference renders:
   `"/Applications/MuseScore 4.app/Contents/MacOS/mscore" -o out.svg file.mscz` (SVG has a CSS class per element type)
   or `-r 100 -o out.png` for PNGs.
-- Test scores: the v4.7.7 vtest files (unchanged since v4.7.5) in `MuseScore/vtest/scores` (newer MuseScore versions contain
+- Test scores: the v4.7.7 vtest files in `MuseScore/vtest/scores` (newer MuseScore versions contain
   5.0 files that the 4.7.x reader rejects), plus real-world scores in `mscz-test-files/`.
 
 ## Structure (mirrors the C++ tree)
 
 ```
 src/
-  framework/global      realfn (fuzzy float compare like muse::RealIsEqual), clipboard.ts (MimeData/Clipboard: the
+  framework/global      appversion.ts (the reference version of MuseScore), realfn (fuzzy float compare like muse::RealIsEqual), clipboard.ts (MimeData/Clipboard: the
                         in-memory replacement of QMimeData/QApplication::clipboard(), synced with the browser by the editor),
                         cryptographichash.ts (MD4 for image store names)
   framework/draw        geometry, PainterPath, Transform, Pen/Brush/Font, Painter,
@@ -194,6 +201,9 @@ methods keep their C++ names, so changes in MuseScore can be followed file by fi
   compare-out/musicxml/ref)
 - `npm run compare:mscx` - diff writeMscx/saveMscz output (main .mscx, style, parts) against MuseScore's own re-save
   (`mscore -o out.mscx`, cached in compare-out/mscx/ref); EIDs are normalized
+- `npm run update-musescore-version` - after moving the MuseScore submodule to a new tag: set the reference version
+  and revision (appversion.ts) and replace the previous ones in all comments, docs and tests; lists the mentions of
+  other MuseScore versions left and warns about a changed file format or another installed MuseScore app
 - `npm run bump-version [-- <version>]` - set the version of package.json and of the viewer package, which always have
   the same version (asks, suggesting the next patch version), commit "Bumps version to x.y.z" and tag vx.y.z (no push,
   no npm publish)
