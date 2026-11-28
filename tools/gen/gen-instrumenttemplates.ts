@@ -7,7 +7,7 @@
  * not generated: MIDI actions (instruments.xml has none), channel data other than name/bank/program.
  * <Drum>, <percussionPanelColumns> and <StringData> are stored as xml and read at runtime by the engraving readers.
  *
- * usage: tsx tools/gen/gen-instrumenttemplates.ts <path to MuseScore source tree (v4.7.5)>
+ * usage: tsx tools/gen/gen-instrumenttemplates.ts <path to MuseScore source tree (v4.7.7)>
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

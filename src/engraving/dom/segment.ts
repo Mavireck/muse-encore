@@ -996,6 +996,16 @@ export class Segment extends EngravingItem {
         return this.hasElementsInRange(minTrack, maxTrack)
     }
 
+    /** C++ hasAnnotationOrElement(staff_idx_t) */
+    hasAnnotationOrElementInStaff(staffIdx: staff_idx_t): boolean {
+        for (const e of this.m_annotations) {
+            if (e.staffIdx() === staffIdx) {
+                return true
+            }
+        }
+        return this.hasElementsInStaff(staffIdx)
+    }
+
     findAnnotation(type: ElementType, minTrack: track_idx_t, maxTrack: track_idx_t): EngravingItem | null {
         for (const e of this.m_annotations) {
             if (e.type() === type && e.track() >= minTrack && e.track() <= maxTrack) {

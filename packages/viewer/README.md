@@ -6,7 +6,7 @@ them out, MuseScore's continuous views, zoom, printing (vector pages), full scre
 (`.gtp`/`.gp3`/`.gp4`/`.gp5`/`.gpx`/`.gp`) and Power Tab (`.ptb`) files are imported like MuseScore Studio's File > Open.
 
 It is based on [MuseEncore](https://github.com/pstaender/muse-encore), a TypeScript port of MuseScore Studio's
-engraving engine (reference version 4.7.5). Everything runs in the browser; no server is needed.
+engraving engine (reference version 4.7.7). Everything runs in the browser; no server is needed.
 
 > **MuseEncore is neither an official MuseScore project nor a fork of MuseScore.** It is an independent
 > port of MuseScore Studio's open source code and is not affiliated with or endorsed by MuseScore Limited or the

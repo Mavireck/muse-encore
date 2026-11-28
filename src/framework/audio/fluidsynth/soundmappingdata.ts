@@ -72,6 +72,7 @@ const STRINGS_MAPPINGS: SoundMappings = new Map([
     ["bass_guitar:electric:plucked", [[0,33]]],
     ["bass_guitar:electric:fretless:plucked", [[0,35]]],
     ["bass_guitar:acoustic:plucked", [[0,32]]],
+    ["contrabass:plucked", [[0,32]]],
     ["banjo:plucked", [[0,105]]],
     ["banjo:plucked:tenor", [[0,105]]],
     ["banjo:irish:plucked:tenor", [[0,105]]],

@@ -9,7 +9,7 @@
  *     the articulations)
  * Like the C++ std::map/unordered_map initializers, the first of duplicate keys wins.
  *
- * usage: tsx tools/gen/gen-soundmapping.ts <path to MuseScore source tree (v4.7.5)>
+ * usage: tsx tools/gen/gen-soundmapping.ts <path to MuseScore source tree (v4.7.7)>
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

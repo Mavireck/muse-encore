@@ -3429,6 +3429,9 @@ export class MusicXmlParserPass2 {
                 ds.setDrum(newPitch, new DrumInstrument())
 
                 newPitch = instr.pitch
+                if (stemDir.v === DirectionV.AUTO) {
+                    stemDir.v = chord.voice() & 1 ? DirectionV.DOWN : DirectionV.UP
+                }
                 ds.setDrum(newPitch, makeDrumInstrument(instr.name, headGroup, line, stemDir.v, chord.voice()))
             }
         }
@@ -3446,7 +3449,11 @@ export class MusicXmlParserPass2 {
 
             ds.setDrum(newPitch, makeDrumInstrument('drum', headGroup, line, stemDir.v, chord.voice()))
         } else if (stemDir.v === DirectionV.AUTO) {
-            stemDir.v = ds.stemDirection(newPitch)
+            if (ds.voice(newPitch) !== chord.voice()) {
+                stemDir.v = chord.voice() & 1 ? DirectionV.DOWN : DirectionV.UP
+            } else {
+                stemDir.v = ds.stemDirection(newPitch)
+            }
         }
 
         note.setPitch(newPitch)
@@ -3789,7 +3796,7 @@ export class MusicXmlParserPass2 {
             handleSmallness(cue || isSmall, note, c)
             note.setPlay(!cue)          // cue notes don't play
             note.setHeadGroup(headGroup)
-            if (headScheme !== NoteHeadScheme.HEAD_AUTO) {
+            if (headScheme !== NoteHeadScheme.HEAD_AUTO && !mnp.unpitched()) {
                 note.setHeadScheme(headScheme)
             }
             colorItem(note, noteColor)

@@ -1,6 +1,6 @@
 # MuseEncore
 
-TypeScript port of the MuseScore Studio engraving engine (reference: **v4.7.5, commit 3654226**).
+TypeScript port of the MuseScore Studio engraving engine (reference: **v4.7.7, commit b750c43**).
 Goal: read `.mscz`/`.mscx` files and render them in the browser so that they look exactly like
 the desktop app. License: GPL-3.0-only (same as MuseScore).
 MuseEncore (the editor; with MuseEncore Viewer) is neither an official MuseScore project nor an official fork;
@@ -11,15 +11,15 @@ https://pstaender.github.io/muse-encore/); the local checkout directory may stil
 
 ## Reference sources
 
-- `./MuseScore` is a git submodule pinned to the reference version v4.7.5
+- `./MuseScore` is a git submodule pinned to the reference version v4.7.7
   (`git submodule update --init`; shallow). Read the sources there directly, e.g.
   `MuseScore/src/engraving/rendering/score/chordlayout.cpp`. When updating the reference, move the submodule
   to the new tag and follow the changes file by file.
 - MuseScore 4.7.5 is installed at `/Applications/MuseScore 4.app`; use it to create reference renders:
   `"/Applications/MuseScore 4.app/Contents/MacOS/mscore" -o out.svg file.mscz` (SVG has a CSS class per element type)
   or `-r 100 -o out.png` for PNGs.
-- Test scores: the v4.7.5 vtest files in `MuseScore/vtest/scores` (newer MuseScore versions contain
-  5.0 files that the 4.7.5 reader rejects), plus real-world scores in `mscz-test-files/`.
+- Test scores: the v4.7.7 vtest files (unchanged since v4.7.5) in `MuseScore/vtest/scores` (newer MuseScore versions contain
+  5.0 files that the 4.7.x reader rejects), plus real-world scores in `mscz-test-files/`.
 
 ## Structure (mirrors the C++ tree)
 

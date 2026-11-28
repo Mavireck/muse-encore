@@ -117,6 +117,19 @@ export class EditChord {
             const linkedChord = linkedObject as Chord
             const linkedScore = linkedChord.score()
             const linkedStaff = linkedChord.staff()!
+
+            const linkedNotes: Note[] = []
+            for (const note of notes) {
+                const linkedNote = note.findLinkedInStaff(linkedStaff) as Note | null
+                if (!linkedNote) {
+                    continue
+                }
+                linkedNotes.push(linkedNote)
+            }
+            if (linkedNotes.length === 0) {
+                continue
+            }
+
             const linkedParenLeft = leftParen.linkedClone() as Parenthesis
             linkedParenLeft.setScore(linkedScore)
             linkedParenLeft.setParent(linkedChord)
@@ -125,11 +138,6 @@ export class EditChord {
             linkedParenRight.setScore(linkedScore)
             linkedParenRight.setParent(linkedChord)
             linkedParenRight.setTrack(linkedChord.track())
-
-            const linkedNotes: Note[] = []
-            for (const note of notes) {
-                linkedNotes.push(note.findLinkedInStaff(linkedStaff) as Note)
-            }
 
             EditChord.doAddNoteParentheses(linkedChord, linkedNotes, linkedParenLeft, linkedParenRight)
         }
@@ -153,7 +161,11 @@ export class EditChord {
             if (!linkedLeftParen) {
                 continue
             }
-            const linkedNote = note.findLinkedInStaff(linkedStaff) as Note
+
+            const linkedNote = note.findLinkedInStaff(linkedStaff) as Note | null
+            if (!linkedNote) {
+                continue
+            }
 
             const noteParenInfo = linkedChord.findNoteParenthesisInfo(linkedNote)
             if (noteParenInfo) {

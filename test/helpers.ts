@@ -7,7 +7,7 @@ import { createCanvas, loadImage } from '@napi-rs/canvas'
 import { drawPage, drawPageSvg, initEngravingFonts, layoutScore, loadScore, pageSize, type MasterScore } from '../src/index'
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url))
-/** v4.7.5 vtest and demo scores of the MuseScore submodule (git submodule update --init) */
+/** v4.7.7 vtest and demo scores of the MuseScore submodule (git submodule update --init) */
 export const VTEST = process.env.MS_VTEST ?? `${ROOT}MuseScore/vtest/scores`
 export const DEMOS = `${ROOT}MuseScore/demos`
 export const TEST_FILES = `${ROOT}mscz-test-files`

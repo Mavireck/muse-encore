@@ -5,7 +5,7 @@
  * (src/framework/ui/view/iconcodes.h) and the default shortcuts (src/app/configs/data/shortcuts.xml and
  * shortcuts_mac.xml). Titles are kept as translatable strings (context, source text, disambiguation, arguments).
  *
- * usage: tsx tools/gen/gen-uiactions.ts <path to MuseScore source tree (v4.7.5)>
+ * usage: tsx tools/gen/gen-uiactions.ts <path to MuseScore source tree (v4.7.7)>
  */
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'

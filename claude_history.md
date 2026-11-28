@@ -2088,3 +2088,35 @@
   localStorage `musescoreweb:viewer-playback`; options `metronome`/`countIn` override them; API setPlaybackSpeed,
   playbackSpeed, setMetronome, setCountIn.
 - Not done: a metronome during the playalong (the microphone would hear the clicks).
+
+## 2026-11-28 — Reference updated from MuseScore v4.7.5 to v4.7.7
+
+- Submodule `MuseScore` on v4.7.7 (b750c43; 263 commits since v4.7.5, mostly the musescore.com "convert file to score"
+  flow, toasts, VST/MuseSampler, CI). The vtest scores, styles, fonts and the soundfont did not change
+  (SOUNDFONT_CDN_URL stays on v4.7.5: the same file, so a cached copy stays valid).
+- Writer: programVersion 4.7.7 / programRevision b750c43 (file version stays 4.70); About dialog, PDF creator, docs.
+- Regenerated: instrument templates (new `acoustic-bass-guitar` and `double-bass-plucked`; `acoustic-bass` has no
+  names any more and so is left out of the instrument list like in InstrumentsRepository; euphonium range 34-74),
+  sound mapping (the two new instruments), UI actions (`file-convert-to-score` replaces the PDF/audio import actions;
+  new icon codes) and MusescoreIcon.ttf (fonts/, editor/assets, viewer/assets). The jazz/bluegrass templates (bundled
+  from the submodule) use `double-bass-plucked`; the translations come from the submodule too.
+- Engraving fixes ported: RepeatList::unwind plays an (open or closed) volta whose endings lie beyond the exhausted
+  repeats after them (repeat70-72); ChordLine copies its edited path (parts) and setProperty(PATH) marks it modified;
+  undoChangeNoteVisibility checks the beam of each linked score (stems/beams follow each score's own note
+  visibility); EditChord skips linked chords without the linked note; TWrite writes Pedal's PLACEMENT, OFFSET and
+  TEXT_SIZE_SPATIUM_DEPENDENT; Segment::hasAnnotationOrElement(staffIdx) (hasAnnotationOrElementInStaff);
+  NotationInteraction::addHairpinsToSelection only edits a hairpin with segments; MusicXML import: stem directions of
+  inferred percussion instruments by voice, no notehead scheme for unpitched notes.
+- Found while porting the visibility test: `undoChangeNoteVisibility` used the object tree (`childrenItems`) where C++
+  uses getChildren() = scanElements(), which misses the chord's beam. EngravingItem.getChildren() is the C++ one now.
+- Already like 4.7.7: Score::addPitch with no last segment, TimeSigMap::tickValues before the first entry,
+  TLayout::alignTabGraceNotesToMainStave, BarLine::add, opening a project without audiosettings does not mark it
+  modified (ProjectAudioSettings.syncTracks does not notify).
+- Not ported (no counterpart here): Score::sanityCheck's "element outside measure" check (check.cpp is not ported),
+  the partial-dash lyrics fixes of navigateToNextSyllable (partial dashes at repeats are a TODO(port)), the mpe
+  playback renderers (chordarticulationsrenderer), the review page / cloud conversion UI and the read-only notation view.
+- Tests: test/repeatlist.test.ts runs all repeat() cases of repeat_tests.cpp; the parts tests noteVisibilityBeams*,
+  MusicXML inferredPercStemDir / namedNoteheadsPercussion, the Pedal round trip (spanners18).
+- Note: the app installed at /Applications/MuseScore 4.app is 4.6.5, so the tests and tools that run `mscore`
+  (midiexport `writeMidi like MuseScore`, compare:*) compare with 4.6.5 output; guitarBend-1 fails there before and
+  after this update.

@@ -30,11 +30,11 @@ import type { SelectionFilter } from '../../dom/selectionfilter'
 import { MScore } from '../../dom/mscore'
 import { metaTagsToWrite } from '../../dom/scorecomments'
 
-/** the version MuseScore 4.7.5 writes (Constants::MSC_VERSION_STR, application version and revision) */
+/** the version MuseScore 4.7.7 writes (Constants::MSC_VERSION_STR, application version and revision) */
 export const MSC_VERSION_STR = '4.70'
 export const MSC_VERSION = 470
-export const PROGRAM_VERSION = '4.7.5'
-export const PROGRAM_REVISION = '3654226'
+export const PROGRAM_VERSION = '4.7.7'
+export const PROGRAM_REVISION = 'b750c43'
 
 /** C++ rw::WriteInOutData (shared between the master score and its excerpts) */
 export class WriteInOutData {

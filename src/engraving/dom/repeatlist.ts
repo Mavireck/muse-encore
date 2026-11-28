@@ -704,19 +704,41 @@ export class RepeatList extends Array<RepeatSegment> {
                 } break
                 case RepeatListElementType.VOLTA_START: {
                     activeVolta = rle.element as Volta
-                    if (!activeVolta.hasEnding(playbackCount)) {
+                    // A volta whose endings all lie beyond the exhausted repeats is played after them
+                    const playAfterRepeats = (playbackCount > 1)
+                        && (playbackCount >= startRepeatReference.getRepeatCount())
+                        && (activeVolta.firstEnding() > playbackCount)
+                    if (!activeVolta.hasEnding(playbackCount) && !playAfterRepeats) {
                         // Should be skipped, remove our measure from rs
                         rs!.popMeasure()
                         if (!rs!.isEmpty()) {
                             this.push(rs!)
                         }
                         // Skip the volta
+                        let lastSkippedMeasure: Measure | null = activeVolta.endMeasure()
                         do {
                             ++repeatListElementIt
+
+                            const skipped = section[repeatListElementIt]
+                            const skippedType = skipped.repeatListElementType
+                            const isRepeatStructure = (skippedType === RepeatListElementType.REPEAT_START)
+                                || (skippedType === RepeatListElementType.REPEAT_END)
+                                || (skippedType === RepeatListElementType.JUMP)
+                            if (isRepeatStructure
+                                && ((lastSkippedMeasure === null) || (skipped.measure.tick().gt(lastSkippedMeasure.tick())))) {
+                                lastSkippedMeasure = skipped.measure
+                            }
                         } while (section[repeatListElementIt].repeatListElementType !== RepeatListElementType.VOLTA_END)
+
+                        const afterVoltaEndIt = repeatListElementIt + 1
+                        const voltaEndedBySectionEnd = (afterVoltaEndIt === section.length)
+                            || (section[afterVoltaEndIt].repeatListElementType === RepeatListElementType.SECTION_BREAK)
+                        if (!voltaEndedBySectionEnd || (lastSkippedMeasure === null)) {
+                            lastSkippedMeasure = section[repeatListElementIt].measure
+                        }
                         activeVolta = null
                         // Start next rs on the following measure
-                        const possibleNextMeasure = section[repeatListElementIt].measure.nextMeasure()
+                        const possibleNextMeasure = lastSkippedMeasure.nextMeasure()
                         if (possibleNextMeasure === null) {
                             rs = null // end of score, but will still encounter section break, notify it
                         } else {

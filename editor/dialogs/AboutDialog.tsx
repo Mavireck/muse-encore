@@ -8,8 +8,8 @@ import { version } from '../../package.json'
 import logoUrl from '../../logo/muse-encore-logo.svg'
 import { arg, qtrc, useLanguage, webtr } from '../i18n'
 
-const REFERENCE_VERSION = '4.7.5'
-const REFERENCE_REVISION = '3654226'
+const REFERENCE_VERSION = '4.7.7'
+const REFERENCE_REVISION = 'b750c43'
 
 export function AboutDialog({ onClose }: { onClose: () => void }): React.JSX.Element {
     useLanguage()

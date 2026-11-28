@@ -5,7 +5,7 @@
  * classes and object names, texts (translation context "EditStyleBase"), numeric properties of spin boxes, combo box
  * and list items, check states, layouts (grid positions, box layouts, spacers), stacked widget pages, scroll areas.
  *
- * usage: tsx tools/gen/gen-editstyle.ts <path to MuseScore source tree (v4.7.5)>
+ * usage: tsx tools/gen/gen-editstyle.ts <path to MuseScore source tree (v4.7.7)>
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

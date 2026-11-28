@@ -3,7 +3,7 @@
  * Generates src/engraving/style/styledef.ts (Sid enum + default values) from
  * src/engraving/style/styledef.h/.cpp of the MuseScore sources.
  *
- * usage: tsx tools/gen/gen-styledef.ts <path to MuseScore source tree (v4.7.5)>
+ * usage: tsx tools/gen/gen-styledef.ts <path to MuseScore source tree (v4.7.7)>
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

@@ -7,7 +7,7 @@
  *
  *   npm run compare:all [-- [--out <dir>] [--update-baseline] [files or directories...]]
  *
- * Default: the v4.7.5 vtest scores (MuseScore submodule) and mscz-test-files/. Takes a while (~800 scores).
+ * Default: the v4.7.7 vtest scores (MuseScore submodule) and mscz-test-files/. Takes a while (~800 scores).
  * Exit code 1 on regressions.
  */
 

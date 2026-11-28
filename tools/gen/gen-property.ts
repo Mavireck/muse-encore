@@ -3,7 +3,7 @@
  * Generates src/engraving/dom/propertydata.ts (Pid enum + property meta data) from
  * src/engraving/dom/property.h/.cpp
  *
- * usage: tsx tools/gen/gen-property.ts <path to MuseScore source tree (v4.7.5)>
+ * usage: tsx tools/gen/gen-property.ts <path to MuseScore source tree (v4.7.7)>
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

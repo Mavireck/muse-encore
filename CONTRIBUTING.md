@@ -25,7 +25,7 @@ transparent**:
 Every contribution must keep these principles:
 
 1. **MuseEncore is a browser native port of MuseScore Studio.** The engraving engine follows MuseScore's C++
-   sources (reference: v4.7.5) file by file, class by class and method by method, so changes in MuseScore can be
+   sources (reference: v4.7.7) file by file, class by class and method by method, so changes in MuseScore can be
    followed. Scores should look exactly like in the desktop app. See [CLAUDE.md](CLAUDE.md) for the structure and
    the coding conventions.
 2. **It works on any static web server.** No backend, database server or other extra service is needed. Everything

@@ -4955,6 +4955,16 @@ function chordHasVisibleNote(chord: Chord): boolean {
     return false
 }
 
+function beamHasVisibleNote(beam: Beam): boolean {
+    for (const item of beam.elements()) {
+        if (item.isChord() && chordHasVisibleNote(item as unknown as Chord)) {
+            return true
+        }
+    }
+
+    return false
+}
+
 function undoChangeNoteVisibility(note: Note, visible: boolean): void {
     note.undoChangeProperty(Pid.VISIBLE, visible)
 
@@ -4980,20 +4990,10 @@ function undoChangeNoteVisibility(note: Note, visible: boolean): void {
     const beam = noteChord.beam()
     const chords: Chord[] = []
 
-    const chordHasVisibleNote_ = visible || chordHasVisibleNote(noteChord)
-    let beamHasVisibleNote_ = chordHasVisibleNote_
-
     if (beam) {
         for (const item of beam.elements()) {
-            if (!item.isChord()) {
-                continue
-            }
-
-            const chord = item as unknown as Chord
-            chords.push(chord)
-
-            if (!beamHasVisibleNote_ && chord !== noteChord) {
-                beamHasVisibleNote_ = chordHasVisibleNote(chord)
+            if (item.isChord()) {
+                chords.push(item as unknown as Chord)
             }
         }
     } else {
@@ -5012,9 +5012,11 @@ function undoChangeNoteVisibility(note: Note, visible: boolean): void {
     for (const chord of chords) {
         for (const obj of chord.linkList()) {
             const linkedChord = obj as unknown as Chord
-            const linkedChordHasVisibleNote = chordHasVisibleNote(linkedChord)
-            // C++ getChildren(): the descendants of the chord
-            for (const child of linkedChord.childrenItems(true)) {
+            const chordHasVisibleNote_ = chordHasVisibleNote(linkedChord)
+            // note visibility can differ between scores, so check this score's own beam
+            const linkedBeam = linkedChord.beam()
+            const beamHasVisibleNote_ = chordHasVisibleNote_ || (!!linkedBeam && beamHasVisibleNote(linkedBeam))
+            for (const child of linkedChord.getChildren()) {
                 const type = child.type()
 
                 if (IGNORED_TYPES.has(type)) {
@@ -5030,7 +5032,7 @@ function undoChangeNoteVisibility(note: Note, visible: boolean): void {
                 if (child.isOrnament()) {
                     undoChangeOrnamentVisibility(child as unknown as Ornament, visible)
                 } else {
-                    child.undoChangeProperty(Pid.VISIBLE, linkedChordHasVisibleNote)
+                    child.undoChangeProperty(Pid.VISIBLE, chordHasVisibleNote_)
                 }
             }
         }

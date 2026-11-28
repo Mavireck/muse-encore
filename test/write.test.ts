@@ -10,6 +10,10 @@ import {
 import { formatDouble } from '../src/framework/global/serialization/xmlstreamwriter'
 import { EID } from '../src/engraving/infrastructure/eid'
 import { TEST_FILES, VTEST, hasSubmodule, initFonts } from './helpers'
+import { Pid, PropertyFlags } from '../src/engraving/dom/property'
+import type { Spanner } from '../src/engraving/dom/spanner'
+import { ElementType, PlacementV } from '../src/engraving/types/types'
+import { PointF } from '../src/framework/draw/types/geometry'
 
 function pages(score: MasterScore): string[] {
     return Array.from({ length: pageCount(score) }, (_, i) => drawPageSvg(score, i))
@@ -90,14 +94,14 @@ describe.skipIf(!hasSubmodule)('round trip', () => {
 })
 
 describe.skipIf(!hasSubmodule)('textual comparison with MuseScore', () => {
-    it('writes accidental-11 like MuseScore 4.7.5 (mscore -o out.mscx)', () => {
+    it('writes accidental-11 like MuseScore 4.7.7 (mscore -o out.mscx)', () => {
         const mscx = writeMscx(loadScore(readFileSync(`${VTEST}/accidental-11.mscz`)))
         const lines = mscx.split('\n')
         expect(lines.slice(0, 4)).toEqual([
             '<?xml version="1.0" encoding="UTF-8"?>',
             '<museScore version="4.70">',
-            '  <programVersion>4.7.5</programVersion>',
-            '  <programRevision>3654226</programRevision>',
+            '  <programVersion>4.7.7</programVersion>',
+            '  <programRevision>b750c43</programRevision>',
         ])
         // an excerpt of MuseScore's own re-save of this file
         expect(normalize(mscx)).toContain(`    <Part id="1">
@@ -193,5 +197,40 @@ describe('new scores', () => {
         // the reloaded score writes the same text again (loading adds the empty cloud meta tags, like NotationProject)
         const cloudTags = /\n *<metaTag name="(audioComUrl|source|sourceRevisionId)"><\/metaTag>/g
         expect(writeMscx(reloaded).replace(cloudTags, '')).toBe(mscx.replace(cloudTags, ''))
+    })
+})
+
+describe.skipIf(!hasSubmodule)('Pedal (C++ spanners18_pedalOverriddenStyledProperties)', () => {
+    const PIDS = [Pid.PLACEMENT, Pid.OFFSET, Pid.TEXT_SIZE_SPATIUM_DEPENDENT]
+    const firstPedal = (score: MasterScore): Spanner =>
+        score.spanner().find(s => s.type() === ElementType.PEDAL)!
+
+    it('writes overridden styled properties', async () => {
+        await initFonts()
+        const score = load(readFileSync(`${VTEST}/pedal-1.mscx`))
+        const pedal = firstPedal(score)
+        // a pedal follows the style
+        for (const pid of PIDS) {
+            expect(pedal.propertyFlags(pid)).toBe(PropertyFlags.STYLED)
+        }
+
+        // overriding a styled property makes it UNSTYLED; STYLED values are regenerated from the style on load
+        pedal.setProperty(Pid.PLACEMENT, PlacementV.ABOVE)
+        pedal.setPropertyFlags(Pid.PLACEMENT, PropertyFlags.UNSTYLED)
+        pedal.setProperty(Pid.OFFSET, new PointF(1.5, -2.5))
+        pedal.setPropertyFlags(Pid.OFFSET, PropertyFlags.UNSTYLED)
+        pedal.setProperty(Pid.TEXT_SIZE_SPATIUM_DEPENDENT, false)
+        pedal.setPropertyFlags(Pid.TEXT_SIZE_SPATIUM_DEPENDENT, PropertyFlags.UNSTYLED)
+
+        const readPedal = firstPedal(load(new TextEncoder().encode(writeMscx(score))))
+        // the read pedal is UNSTYLED too, otherwise saving it a second time would forget the override again
+        for (const pid of PIDS) {
+            expect(readPedal.propertyFlags(pid)).toBe(PropertyFlags.UNSTYLED)
+        }
+        expect(readPedal.placement()).toBe(PlacementV.ABOVE)
+        // the offset is written in spatium units with 2 decimals (1.5 / 24.8 -> 0.06sp)
+        expect(readPedal.offset().x()).toBeCloseTo(1.5, 1)
+        expect(readPedal.offset().y()).toBeCloseTo(-2.5, 1)
+        expect(readPedal.getProperty(Pid.TEXT_SIZE_SPATIUM_DEPENDENT)).toBe(false)
     })
 })

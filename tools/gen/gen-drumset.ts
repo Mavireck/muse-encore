@@ -3,7 +3,7 @@
  * Generates src/engraving/dom/drumsetdata.ts (the standard midi drumset of Drumset::initDrumset)
  * from src/engraving/dom/drumset.cpp and the drum names in src/engraving/types/typesconv.cpp
  *
- * usage: tsx tools/gen/gen-drumset.ts <path to MuseScore source tree (v4.7.5)>
+ * usage: tsx tools/gen/gen-drumset.ts <path to MuseScore source tree (v4.7.7)>
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

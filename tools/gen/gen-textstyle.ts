@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  * Generates src/engraving/style/textstyledata.ts from src/engraving/style/textstyle.cpp
  *
- * usage: tsx tools/gen/gen-textstyle.ts <path to MuseScore source tree (v4.7.5)>
+ * usage: tsx tools/gen/gen-textstyle.ts <path to MuseScore source tree (v4.7.7)>
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

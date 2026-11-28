@@ -212,7 +212,7 @@ export class TWrite {
         case ElementType.PALM_MUTE: TWrite.writeTextLineBaseItem(item as TextLineBase, xml, ctx); break
         case ElementType.PARENTHESIS: TWrite.writeParenthesis(item as Parenthesis, xml, ctx); break
         case ElementType.PARTIAL_TIE: TWrite.writePartialTie(item as PartialTie, xml, ctx); break
-        case ElementType.PEDAL: TWrite.writeTextLineBaseItem(item as TextLineBase, xml, ctx); break
+        case ElementType.PEDAL: TWrite.writePedal(item as TextLineBase, xml, ctx); break
         case ElementType.REHEARSAL_MARK: TWrite.writeTextBaseItem(item as TextBase, xml, ctx); break
         case ElementType.REST: TWrite.writeRest(item as Rest, xml, ctx); break
         case ElementType.SEGMENT: TWrite.writeSegment(item as Segment, xml, ctx); break
@@ -1533,12 +1533,24 @@ export class TWrite {
         TWrite.writeSLineProperties(item, xml, ctx)
     }
 
-    /** write(const LetRing*), write(const PalmMute*), write(const Pedal*), write(const WhammyBar*), ... */
+    /** write(const LetRing*), write(const PalmMute*), write(const WhammyBar*), ... */
     static writeTextLineBaseItem(item: TextLineBase, xml: XmlWriter, ctx: WriteContext): void {
         if (!ctx.canWrite(item)) {
             return
         }
         xml.startElement(item)
+        TWrite.writeTextLineBaseProperties(item, xml, ctx)
+        xml.endElement()
+    }
+
+    static writePedal(item: TextLineBase, xml: XmlWriter, ctx: WriteContext): void {
+        if (!ctx.canWrite(item)) {
+            return
+        }
+        xml.startElement(item)
+        TWrite.writeProperty(item, xml, Pid.PLACEMENT)
+        TWrite.writeProperty(item, xml, Pid.OFFSET)
+        TWrite.writeProperty(item, xml, Pid.TEXT_SIZE_SPATIUM_DEPENDENT)
         TWrite.writeTextLineBaseProperties(item, xml, ctx)
         xml.endElement()
     }

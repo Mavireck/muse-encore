@@ -3,7 +3,7 @@
  * Generates src/engraving/dom/scoreorderdata.ts from share/instruments/orders.xml: the score orders as xml (without
  * comments and indentation), read at runtime by ScoreOrder::read like loadInstrumentTemplates does.
  *
- * usage: tsx tools/gen/gen-scoreorders.ts <path to MuseScore source tree (v4.7.5)>
+ * usage: tsx tools/gen/gen-scoreorders.ts <path to MuseScore source tree (v4.7.7)>
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

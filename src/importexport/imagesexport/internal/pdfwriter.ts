@@ -19,7 +19,7 @@ import { AbstractNotationWriter, UnitType, type ExportNotation, type NotationWri
 import type { ImagesExportConfiguration } from './imagesexportconfiguration'
 
 /** the creator of the PDF (C++: "MuseScore Studio Version: " + the version) */
-const PDF_CREATOR = 'MuseEncore (port of MuseScore Studio 4.7.5)'
+const PDF_CREATOR = 'MuseEncore (port of MuseScore Studio 4.7.7)'
 
 export class PdfWriter extends AbstractNotationWriter {
     constructor(private m_configuration: ImagesExportConfiguration) {

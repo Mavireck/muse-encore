@@ -4,7 +4,7 @@
  * HARMONY_TO_DIAGRAM_FILE_PATH) to fonts/harmony_to_diagram.xml without the whitespace between the tags (half the size;
  * the file has no mixed content).
  *
- * usage: tsx tools/gen/gen-harmonytodiagram.ts <path to MuseScore source tree (v4.7.5)>
+ * usage: tsx tools/gen/gen-harmonytodiagram.ts <path to MuseScore source tree (v4.7.7)>
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

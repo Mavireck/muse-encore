@@ -440,6 +440,105 @@ describe.skipIf(!existsSync(DATA))('parts (MuseScore parts tests)', () => {
             }
         }
     })
+
+    // noteVisibilityBeams*: stems and beams follow each score's own note visibility (#31928)
+    function firstMeasureChords(score: Score, track: number): Chord[] {
+        const chords: Chord[] = []
+        for (let s = score.firstMeasure()!.first(SegmentType.ChordRest); s; s = s.next(SegmentType.ChordRest)) {
+            const e = s.element(track)
+            if (e && e.isChord()) {
+                chords.push(e as unknown as Chord)
+            }
+        }
+        return chords
+    }
+
+    function setNoteVisibility(score: Score, track: number, visible: boolean): void {
+        score.startCmd(TranslatableString.untranslatable('Engraving parts tests'))
+        for (const chord of firstMeasureChords(score, track)) {
+            for (const note of chord.notes()) {
+                score.undoChangeVisible(note, visible)
+            }
+        }
+        score.endCmd()
+    }
+
+    function expectBeamedChordsVisible(score: Score, track: number, visible: boolean): void {
+        const chords = firstMeasureChords(score, track)
+        expect(chords.length).toBe(4)
+        for (const chord of chords) {
+            expect(chord.notes()[0].visible()).toBe(visible)
+            expect(chord.stem()).toBeTruthy()
+            expect(chord.stem()!.visible()).toBe(visible)
+            expect(chord.beam()).toBeTruthy()
+            expect(chord.beam()!.visible()).toBe(visible)
+        }
+    }
+
+    it('noteVisibilityBeams', () => {
+        const score = open('part-visibility-beams.mscx')
+        const part = createPart(score)
+
+        // hide the notes in the score, then show them in the part
+        setNoteVisibility(score, 0, false)
+        setNoteVisibility(part, 0, true)
+        expectBeamedChordsVisible(score, 0, false)
+        expectBeamedChordsVisible(part, 0, true)
+
+        // hiding them in the score again leaves the part's stems and beams visible
+        setNoteVisibility(score, 0, false)
+        expectBeamedChordsVisible(score, 0, false)
+        expectBeamedChordsVisible(part, 0, true)
+    })
+
+    it('noteVisibilityBeamsTwoParts', () => {
+        const score = open('part-visibility-beams.mscx')
+        const part1 = createPart(score)
+        const part2 = createPart(score)
+
+        // showing the notes in one part leaves the other part alone
+        setNoteVisibility(score, 0, false)
+        setNoteVisibility(part1, 0, true)
+        expectBeamedChordsVisible(score, 0, false)
+        expectBeamedChordsVisible(part1, 0, true)
+        expectBeamedChordsVisible(part2, 0, false)
+
+        // and so does hiding them again
+        setNoteVisibility(part2, 0, true)
+        setNoteVisibility(part1, 0, false)
+        expectBeamedChordsVisible(score, 0, false)
+        expectBeamedChordsVisible(part1, 0, false)
+        expectBeamedChordsVisible(part2, 0, true)
+    })
+
+    it('noteVisibilityBeamsVoiceParts', () => {
+        const score = open('part-visibility-beams.mscx')
+        const voice1Part = createPart(score)
+        const voice2Part = createPart(score)
+
+        // one part per voice
+        score.startCmd(TranslatableString.untranslatable('Engraving parts tests'))
+        score.excerpts()[0].setVoiceVisible(voice1Part.staff(0), 1, false)
+        score.excerpts()[1].setVoiceVisible(voice2Part.staff(0), 0, false)
+        score.endCmd()
+        voice1Part.doLayout()
+        voice2Part.doLayout()
+        expect(firstMeasureChords(voice1Part, 1).length).toBe(0)
+        expect(firstMeasureChords(voice2Part, 0)[0].notes()[0].pitch()).toBe(67)
+
+        // hide voice 2 in the score, then show it in its own part
+        setNoteVisibility(score, 1, false)
+        setNoteVisibility(voice2Part, 0, true)
+        expectBeamedChordsVisible(score, 0, true)
+        expectBeamedChordsVisible(score, 1, false)
+        expectBeamedChordsVisible(voice1Part, 0, true)
+        expectBeamedChordsVisible(voice2Part, 0, true)
+
+        // hide voice 2 in the score again
+        setNoteVisibility(score, 1, false)
+        expectBeamedChordsVisible(score, 1, false)
+        expectBeamedChordsVisible(voice2Part, 0, true)
+    })
 })
 
 describe.skipIf(!existsSync(DATA))('creating parts (MasterScore.initAndAddExcerpt)', () => {

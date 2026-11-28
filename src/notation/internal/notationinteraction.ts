@@ -685,7 +685,7 @@ export class NotationInteraction {
         const hairpins = this.score().addHairpins(type)
         this.apply()
 
-        if (!this.noteInput().isNoteInputMode() && hairpins.length === 1) {
+        if (!this.noteInput().isNoteInputMode() && hairpins.length === 1 && !hairpins[0].segmentsEmpty()) {
             const segment = hairpins[0].frontSegment()
             if (segment) {
                 this.select([segment], SelectType.SINGLE)

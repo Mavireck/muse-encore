@@ -3,7 +3,7 @@
  * Generates src/engraving/infrastructure/smuflranges.ts from fonts/smufl/ranges.json of the MuseScore sources
  * (Smufl::smuflRanges: the description of each range with its glyph names, in the order of the JSON keys).
  *
- * usage: tsx tools/gen/gen-smuflranges.ts <path to MuseScore source tree (v4.7.5)>
+ * usage: tsx tools/gen/gen-smuflranges.ts <path to MuseScore source tree (v4.7.7)>
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

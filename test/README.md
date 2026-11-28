@@ -1,6 +1,6 @@
 # Tests
 
-Test scores come from the MuseScore submodule (`git submodule update --init`): the v4.7.5 vtest scores
+Test scores come from the MuseScore submodule (`git submodule update --init`): the v4.7.7 vtest scores
 (`MuseScore/vtest/scores`) and demos (`MuseScore/demos`), plus real-world scores in `mscz-test-files/`.
 
 | Command | What | Needs |

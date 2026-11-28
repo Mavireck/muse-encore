@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  * Generates src/engraving/types/symid.ts and symnames.ts from the MuseScore sources.
  *
- * usage: tsx tools/gen/gen-symids.ts <path to MuseScore source tree (v4.7.5)>
+ * usage: tsx tools/gen/gen-symids.ts <path to MuseScore source tree (v4.7.7)>
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

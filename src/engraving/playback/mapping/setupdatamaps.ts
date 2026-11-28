@@ -85,6 +85,8 @@ export const STRINGS_SETUP_DATA_MAP: SetupDataMap = new Map([
     ["electric-bass", ["bass_guitar","strings",["electric","plucked"]]],
     ["fretless-electric-bass", ["bass_guitar","strings",["electric","fretless","plucked"]]],
     ["acoustic-bass", ["bass_guitar","strings",["acoustic","plucked"]]],
+    ["acoustic-bass-guitar", ["bass_guitar","strings",["acoustic","plucked"]]],
+    ["double-bass-plucked", ["contrabass","strings",["plucked"]]],
     ["banjo", ["banjo","strings",["plucked"]]],
     ["tenor-banjo", ["banjo","strings",["tenor","plucked"]]],
     ["banjo-tablature", ["banjo","strings",["plucked"]]],

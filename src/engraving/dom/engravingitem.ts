@@ -1505,6 +1505,17 @@ export abstract class EngravingItem extends EngravingObject {
         func(this)
     }
 
+    /** C++ EngravingObject::getChildren: the items of scanElements() without this item (e.g. a chord's beam) */
+    getChildren(includeInvisible = true): EngravingItem[] {
+        const childrenList: EngravingItem[] = []
+        this.scanElements((item) => {
+            if (item !== this && (includeInvisible || item.visible())) {
+                childrenList.push(item)
+            }
+        })
+        return childrenList
+    }
+
     collectForDrawing(): boolean {
         if (!this.visible() && !this.score().isShowInvisible()) {
             return false

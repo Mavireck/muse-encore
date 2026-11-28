@@ -3,7 +3,7 @@
  * Generates src/engraving/dom/accidentaldata.ts (AccidentalType enum and ACC_LIST)
  * from src/engraving/dom/accidental.h/.cpp
  *
- * usage: tsx tools/gen/gen-accidentals.ts <path to MuseScore source tree (v4.7.5)>
+ * usage: tsx tools/gen/gen-accidentals.ts <path to MuseScore source tree (v4.7.7)>
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

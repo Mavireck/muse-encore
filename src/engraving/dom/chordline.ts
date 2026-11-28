@@ -47,6 +47,16 @@ export class ChordLine extends EngravingItem {
         super(ElementType.CHORDLINE, parent, ElementFlag.MOVABLE)
     }
 
+    /** C++ ChordLine(const ChordLine&) */
+    protected override onCloned(original: this): void {
+        super.onCloned(original)
+        /* The manually edited shape is "given" data which happens to live in the layout
+         * data, and EngravingItem's copy constructor doesn't copy that. Without this, an edited
+         * chordline is invisible in newly created parts: m_modified is true, so the layout won't
+         * regenerate the path, but the path itself is empty. */
+        this.mutldata().path = original.ldata().path.clone()
+    }
+
     protected override createLayoutData(): ChordLineLayoutData { return new ChordLineLayoutData(this) }
     override ldata(): ChordLineLayoutData { return super.ldata() as ChordLineLayoutData }
     override mutldata(): ChordLineLayoutData { return super.ldata() as ChordLineLayoutData }
@@ -111,6 +121,7 @@ export class ChordLine extends EngravingItem {
         switch (propertyId) {
         case Pid.PATH:
             this.mutldata().path = val as PainterPath
+            this.setModified(true)
             break
         case Pid.CHORD_LINE_TYPE:
             this.setChordLineType(val as ChordLineType)

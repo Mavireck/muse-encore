@@ -407,7 +407,7 @@ function ensureLaidOut(score: Score): void {
     }
 }
 
-/** The main .mscx file of the score as MuseScore 4.7.5 writes it (Writer::writeScore; the style is in score_style.mss) */
+/** The main .mscx file of the score as MuseScore 4.7.7 writes it (Writer::writeScore; the style is in score_style.mss) */
 export function writeMscx(score: Score): string {
     ensureLaidOut(score)
     return Writer.writeScore(score)

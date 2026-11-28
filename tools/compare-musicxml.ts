@@ -7,7 +7,7 @@
  *
  *   npx tsx tools/compare-musicxml.ts [--out <dir>] [--verbose] [files or directories...]
  *
- * Default: the v4.7.5 vtest scores (MuseScore submodule), the demos and mscz-test-files/. MuseScore's output is cached
+ * Default: the v4.7.7 vtest scores (MuseScore submodule), the demos and mscz-test-files/. MuseScore's output is cached
  * in <out>/ref (delete it after updating MuseScore). Writes <out>/<name>.musicxml and <out>/<name>.diff for every
  * file with differences.
  */
