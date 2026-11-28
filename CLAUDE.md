@@ -15,7 +15,7 @@ https://pstaender.github.io/muse-encore/); the local checkout directory may stil
   (`git submodule update --init`; shallow). Read the sources there directly, e.g.
   `MuseScore/src/engraving/rendering/score/chordlayout.cpp`. When updating the reference, move the submodule
   to the new tag and follow the changes file by file.
-- MuseScore 4.7.5 is installed at `/Applications/MuseScore 4.app`; use it to create reference renders:
+- MuseScore 4.7.7 is installed at `/Applications/MuseScore 4.app`; use it to create reference renders:
   `"/Applications/MuseScore 4.app/Contents/MacOS/mscore" -o out.svg file.mscz` (SVG has a CSS class per element type)
   or `-r 100 -o out.png` for PNGs.
 - Test scores: the v4.7.7 vtest files (unchanged since v4.7.5) in `MuseScore/vtest/scores` (newer MuseScore versions contain
