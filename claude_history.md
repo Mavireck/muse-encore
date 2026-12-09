@@ -2144,3 +2144,12 @@
   OFL.txt of MScoreBC/MScoreTabulature say v4.7.7 (the fonts are identical). Kept: calibration.mscx (a saved score).
 - With MuseScore 4.7.7: compare:all without regressions (mean 3.77% over 867 pages), compare:mscx 807/839 main files
   and 834/839 styles identical, compare:musicxml 50 identical and 793 identical apart from layout values (of 850).
+
+## 2026-12-09 — Viewer: choose the instruments shown
+
+- Toolbar group `instruments` (the app shows it): the Instruments dialog lists the parts (diffInstruments) with
+  checkboxes, "Select all" / "Unselect all" and OK (disabled when none is checked) / Cancel; OK calls
+  `setShownInstruments()`: Part.setShow (the eye of MuseScore's Instruments panel), layoutScore, buildPages(true). Hidden
+  instruments are still played (as in MuseScore); the choice is not saved and a new score starts with the file's.
+  API `instruments()` / `setShownInstruments(indices | null)`.
+- e2e tests in test/e2e/webapps.e2e.ts (viewer).
