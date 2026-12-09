@@ -304,6 +304,37 @@ describe.skipIf(!CHROME || !hasSubmodule).each(['viewer', 'editor'])('%s', (app)
         await context.close()
     }, 120000)
 
+    it.runIf(app === 'viewer').each([0, 25, undefined])('overscrollPercent %s: the pages can be moved beyond their edges by a part of the view', async (pct) => {
+        const { page, context } = await newPage()
+        const options = pct === undefined ? {} : { overscrollPercent: pct }
+        await page.goto(`${base}embed.html?url=${encodeURIComponent(SCORE_HOST + 'amazing.mscz')}&options=${encodeURIComponent(JSON.stringify(options))}`)
+        const viewport = (): string => 'document.querySelector("#score1 .muse-encore-viewer").shadowRoot.getElementById("viewport")'
+        await page.waitForFunction(`!!${viewport()} && document.querySelector("#score1 .muse-encore-viewer").shadowRoot.querySelectorAll(".page").length > 0`, null, { timeout: 60000 })
+        await page.waitForTimeout(500)
+        // scrolled as far as possible to the left and the top: the space between the view's edge and the first page
+        const space = await page.evaluate(`(() => {
+            const v = ${viewport()}
+            v.scrollTo(0, 0)
+            const vr = v.getBoundingClientRect()
+            const p = v.querySelector('.page').getBoundingClientRect()
+            return { x: Math.round(p.left - vr.left), y: Math.round(p.top - vr.top), w: v.clientWidth, h: v.clientHeight }
+        })()`) as { x: number; y: number; w: number; h: number }
+        const gap = 24
+        if (pct === undefined) {
+            // like MuseScore's canvas: until only a strip (48 px) of the page is visible
+            expect(space.x).toBeGreaterThanOrEqual(space.w - 48 - 1)
+            expect(space.y).toBe(space.h - 48)
+        } else {
+            expect(space.y).toBe(gap + Math.round(space.h * pct / 100))
+            expect(space.x).toBeGreaterThanOrEqual(gap + Math.round(space.w * pct / 100))
+            if (pct === 0) {
+                const scrollable = await page.evaluate(`(() => { const v = ${viewport()}; return v.scrollHeight - v.clientHeight })()`) as number
+                expect(scrollable).toBe(0) // the whole page fits: nothing to scroll
+            }
+        }
+        await context.close()
+    }, 120000)
+
     it('draws zoomed-in pages as sharp tiles of bounded size', async () => {
         const { page, context } = await newPage()
         await openScore(page, 'amazing.mscz')

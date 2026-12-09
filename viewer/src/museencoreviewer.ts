@@ -1675,10 +1675,16 @@ html, body { margin: 0; padding: 0; background: #fff; }
     /** sets the space around the pages; the view keeps showing the same part of the pages */
     private updatePan(): void {
         const viewport = this.viewport
-        // without a score nothing can be moved (the drop target must stay in view)
+        // without a score nothing can be moved (the drop target must stay in view); the option overscrollPercent limits
+        // the space (not in MuseScore)
+        const pct = this.m_opts.overscrollPercent
+        const limit = (size: number): number => {
+            const space = Math.max(0, size - MIN_VISIBLE - this.pageGap())
+            return pct === undefined || !Number.isFinite(pct) ? space : Math.min(space, Math.round(size * Math.max(0, pct) / 100))
+        }
         const next = this.score ? {
-            x: this.settings.viewMode === 'fit-width' ? 0 : Math.max(0, viewport.clientWidth - MIN_VISIBLE - this.pageGap()),
-            y: Math.max(0, viewport.clientHeight - MIN_VISIBLE - this.pageGap()),
+            x: this.settings.viewMode === 'fit-width' ? 0 : limit(viewport.clientWidth),
+            y: limit(viewport.clientHeight),
         } : { x: 0, y: 0 }
         if (next.x === this.pan.x && next.y === this.pan.y) {
             return

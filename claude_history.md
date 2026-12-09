@@ -2144,3 +2144,10 @@
   OFL.txt of MScoreBC/MScoreTabulature say v4.7.7 (the fonts are identical). Kept: calibration.mscx (a saved score).
 - With MuseScore 4.7.7: compare:all without regressions (mean 3.77% over 867 pages), compare:mscx 807/839 main files
   and 834/839 styles identical, compare:musicxml 50 identical and 793 identical apart from layout values (of 850).
+
+## 2026-12-09 — Viewer option overscrollPercent
+
+- `overscrollPercent` (MuseEncoreViewerOptions): updatePan() limits --pan-x/--pan-y to this percentage of the view's
+  width/height (0: the view stops at the page gap around the pages); without it the pages can still be moved until
+  MIN_VISIBLE of them is visible (MuseScore's canvas). The app (viewer/main.ts) shows it as a commented-out option.
+- e2e test in test/e2e/webapps.e2e.ts (embed.html with the option).
