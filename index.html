@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MuseEncore overscroll demo</title>
+    <meta name="claude:search" content="A demo of the MuseEncore score viewer, a browser viewer for MuseScore files, with an option that limits how far the pages can be scrolled or panned past their edges. Open a score or use the sample, then scroll and drag to test it; a small selector in the corner switches the limit.">
+    <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-COdOQCIn.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Yntclr4D.css">
+</head>
+<body>
+<!-- the viewer component (viewer/src/museencoreviewer.ts) in a shadow root -->
+<div id="app"></div>
+<!-- demo build: the overscrollPercent option -->
+<label id="demo-control">Overscroll
+    <select id="demo-overscroll">
+        <option value="0">0 % (stop at the pages)</option>
+        <option value="10">10 %</option>
+        <option value="25">25 %</option>
+        <option value="50">50 %</option>
+        <option value="off">off (old behavior)</option>
+    </select>
+</label>
+<style>#demo-control{z-index:10;color:#fff;background:#3066fdeb;border-radius:8px;align-items:center;gap:6px;padding:4px 8px;font:13px system-ui,sans-serif;display:flex;position:fixed;bottom:34px;right:8px;box-shadow:0 2px 8px #00000040}#demo-control select{border:0;border-radius:6px;padding:2px 4px;font:16px system-ui,sans-serif}</style>
+
+<!-- vector pages, only while printing from the browser's menu -->
+<div id="print-pages" aria-hidden="true"></div>
+
+</body>
+</html>
