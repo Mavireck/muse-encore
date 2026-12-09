@@ -12,7 +12,7 @@ import {
     commentMarkers, diffInstruments, pageSize, playbackCursorBounds, scoreComments, scoreTitle, setViewMode as setScoreViewMode, SvgGlyphDefs, withPageView, type MasterScore,
 } from '../../src/index'
 import { centerViewOnMeasureOrPage } from '../../shared/centerview'
-import { CENTER_ICON, COMPARE_ICON, svgIcon } from '../../shared/icons'
+import { CENTER_ICON, COMPARE_ICON, svgIcon, GUITAR_ICON } from '../../shared/icons'
 import { ScoreDiffView } from '../../shared/diff/diffview'
 import { useAppColors } from '../../shared/colors'
 import { CommentMarkersView } from '../../shared/comments/markers'
@@ -181,7 +181,7 @@ const ICON = {
     open: '&#xEF23;', close: '&#xEF14;', prev: '&#xF39C;', next: '&#xF39B;', pagesH: '&#xEF1C;', pagesV: '&#xF3AF;',
     twoPages: '&#xEF7F;', zoomOut: '&#xEF16;', zoomIn: '&#xEF18;', center: `<svg width="1em" height="1em" viewBox="${CENTER_ICON.viewBox}" aria-hidden="true" style="display:block"><path fill="currentColor" d="${CENTER_ICON.path}"/></svg>`, print: '&#xF3B7;', fullscreen: '&#xEF15;',
     play: '', pause: '', rewind: '&#xEF26;', microphone: '&#xF41B;', measurePrev: '&#xEF35;', measureNext: '&#xEF34;', practice: '&#xEF1F;', midi: '&#xEF98;', mixer: '&#xEF27;',
-    metronome: '&#xEF20;', countIn: '&#xF3B1;', instruments: '&#xEF55;',
+    metronome: '&#xEF20;', countIn: '&#xF3B1;',
 }
 
 const HOMEPAGE_URL = 'https://github.com/pstaender/muse-encore'
@@ -228,7 +228,7 @@ function template(appTitle: string): string {
     </div>
 
     <div class="group" data-group="instruments">
-        <button id="instruments" class="icon" title="Instruments…" aria-label="Instruments" aria-haspopup="dialog">${ICON.instruments}</button>
+        <button id="instruments" class="icon" title="Instruments…" aria-label="Instruments" aria-haspopup="dialog">${svgIcon(GUITAR_ICON)}</button>
     </div>
 
     <div class="group" data-group="playback">
