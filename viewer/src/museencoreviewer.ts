@@ -1678,8 +1678,8 @@ html, body { margin: 0; padding: 0; background: #fff; }
         return parseFloat(getComputedStyle(this.root).getPropertyValue('--page-gap')) || 24
     }
 
-    /** the size of all pages together (without the space around them) */
-    private pagesExtent(): { width: number; height: number } {
+    /** the rectangle of all pages together (without the space around them), in client coordinates */
+    private pagesExtent(): { left: number; top: number; width: number; height: number } {
         let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity
         for (const el of this.pagesDiv.querySelectorAll<HTMLElement>('.page')) {
             const rect = el.getBoundingClientRect()
@@ -1688,7 +1688,7 @@ html, body { margin: 0; padding: 0; background: #fff; }
             r = Math.max(r, rect.right)
             b = Math.max(b, rect.bottom)
         }
-        return r < l ? { width: 0, height: 0 } : { width: r - l, height: b - t }
+        return r < l ? { left: 0, top: 0, width: 0, height: 0 } : { left: l, top: t, width: r - l, height: b - t }
     }
 
     /** sets the space around the pages; the view keeps showing the same part of the pages */
@@ -1697,18 +1697,19 @@ html, body { margin: 0; padding: 0; background: #fff; }
         // without a score nothing can be moved (the drop target must stay in view). The option overscroll (not in
         // MuseScore): in a direction in which the pages do not fit into the view (zoomed in) they can be moved beyond
         // their edges by a percentage of the view, or with true like on MuseScore's canvas, until MIN_VISIBLE of them
-        // is visible; by default not at all. In a direction in which they fit they stay centered.
+        // is visible; by default not at all. In a direction in which they fit they are centered (the space around
+        // them fills the view: nothing to scroll).
         const overscroll = this.m_opts.overscroll
-        const content = overscroll ? this.pagesExtent() : undefined
+        const content = this.score ? this.pagesExtent() : undefined
         const gap = this.pageGap()
         const limit = (size: number, contentSize: number): number => {
             if (contentSize + 2 * gap <= size) {
-                return 0
+                return Math.max(0, Math.floor((size - contentSize) / 2 - gap))
             }
             const space = Math.max(0, size - MIN_VISIBLE - gap)
             return overscroll === true ? space : Math.min(space, Math.round(size * Math.max(0, Number(overscroll) || 0) / 100))
         }
-        const next = this.score && content ? {
+        const next = content ? {
             x: this.settings.viewMode === 'fit-width' ? 0 : limit(viewport.clientWidth, content.width),
             y: limit(viewport.clientHeight, content.height),
         } : { x: 0, y: 0 }
@@ -1717,9 +1718,13 @@ html, body { margin: 0; padding: 0; background: #fff; }
         }
         this.pagesDiv.style.setProperty('--pan-x', `${next.x}px`)
         this.pagesDiv.style.setProperty('--pan-y', `${next.y}px`)
-        viewport.scrollLeft += next.x - this.pan.x
-        viewport.scrollTop += next.y - this.pan.y
         this.pan = next
+        // the view keeps showing the same part of the pages (the layout can have centered them before)
+        if (content) {
+            const after = this.pagesExtent()
+            viewport.scrollLeft += after.left - content.left
+            viewport.scrollTop += after.top - content.top
+        }
     }
 
     private stepPage(dir: 1 | -1): void {

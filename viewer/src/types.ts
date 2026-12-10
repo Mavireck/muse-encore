@@ -64,7 +64,7 @@ export interface MuseEncoreViewerOptions {
      * into the view (zoomed in): a percentage of the view's width (left and right) and height (above and below), e.g.
      * 50 allows half a view; true: like MuseScore's canvas, until only a strip of the pages is visible. Default
      * (undefined, 0): not at all, the view stops at the pages (and the gap around them). In a direction in which the
-     * pages fit into the view they cannot be moved (they stay centered).
+     * pages fit into the view (zoomed out) they are centered and cannot be moved.
      */
     overscroll?: number | true
     /** the toolbar groups to show */

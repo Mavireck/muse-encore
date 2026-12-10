@@ -322,17 +322,17 @@ describe.skipIf(!CHROME || !hasSubmodule).each(['viewer', 'editor'])('%s', (app)
         await page.waitForFunction(`!!${viewport()} && document.querySelector("#score1 .muse-encore-viewer").shadowRoot.querySelectorAll(".page").length > 0`, null, { timeout: 60000 })
         await page.waitForTimeout(500)
         // scrolled as far as possible to the left and the top: the space between the view's edge and the first page
-        const measure = async (): Promise<{ x: number; y: number; w: number; h: number; scrollable: number }> => await page.evaluate(`(() => {
+        const measure = async (): Promise<{ x: number; y: number; w: number; h: number; ph: number; scrollable: number }> => await page.evaluate(`(() => {
             const v = ${viewport()}
             v.scrollTo(0, 0)
             const vr = v.getBoundingClientRect()
             const p = v.querySelector('.page').getBoundingClientRect()
-            return { x: Math.round(p.left - vr.left), y: Math.round(p.top - vr.top), w: v.clientWidth, h: v.clientHeight, scrollable: v.scrollHeight - v.clientHeight }
-        })()`) as { x: number; y: number; w: number; h: number; scrollable: number }
+            return { x: Math.round(p.left - vr.left), y: Math.round(p.top - vr.top), w: v.clientWidth, h: v.clientHeight, ph: Math.round(p.height), scrollable: v.scrollHeight - v.clientHeight }
+        })()`) as { x: number; y: number; w: number; h: number; ph: number; scrollable: number }
         const gap = 24
-        // the whole page fits: it cannot be moved beyond its edges, nothing to scroll
+        // the whole page fits: it is centered, nothing to scroll
         let space = await measure()
-        expect(space.y).toBe(gap)
+        expect(Math.abs(space.y - (space.h - space.ph) / 2)).toBeLessThanOrEqual(1)
         expect(space.scrollable).toBe(0)
         // zoomed in: the pages are larger than the view
         for (let i = 0; i < 3; ++i) {
