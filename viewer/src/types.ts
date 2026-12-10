@@ -61,8 +61,8 @@ export interface MuseEncoreViewerOptions {
     twoPages?: boolean
     /**
      * how far the pages can be moved (panned, scrolled) beyond their edges, in percent of the view's width (left and
-     * right) and height (above and below): 0 stops at the pages (and the gap around them), 50 allows half a view.
-     * Default: like MuseScore's canvas, until only a strip of the pages is visible (almost 100)
+     * right) and height (above and below): 0 stops at the pages (and the gap around them), 50 allows half a view,
+     * 100 is MuseScore's canvas (until only a strip of the pages is visible). Default 0
      */
     overscrollPercent?: number
     /** the toolbar groups to show */

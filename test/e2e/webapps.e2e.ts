@@ -304,7 +304,7 @@ describe.skipIf(!CHROME || !hasSubmodule).each(['viewer', 'editor'])('%s', (app)
         await context.close()
     }, 120000)
 
-    it.runIf(app === 'viewer').each([0, 25, undefined])('overscrollPercent %s: the pages can be moved beyond their edges by a part of the view', async (pct) => {
+    it.runIf(app === 'viewer').each([0, 25, 100, undefined])('overscrollPercent %s: the pages can be moved beyond their edges by a part of the view', async (pct) => {
         const { page, context } = await newPage()
         const options = pct === undefined ? {} : { overscrollPercent: pct }
         await page.goto(`${base}embed.html?url=${encodeURIComponent(SCORE_HOST + 'amazing.mscz')}&options=${encodeURIComponent(JSON.stringify(options))}`)
@@ -320,14 +320,15 @@ describe.skipIf(!CHROME || !hasSubmodule).each(['viewer', 'editor'])('%s', (app)
             return { x: Math.round(p.left - vr.left), y: Math.round(p.top - vr.top), w: v.clientWidth, h: v.clientHeight }
         })()`) as { x: number; y: number; w: number; h: number }
         const gap = 24
-        if (pct === undefined) {
+        if (pct === 100) {
             // like MuseScore's canvas: until only a strip (48 px) of the page is visible
             expect(space.x).toBeGreaterThanOrEqual(space.w - 48 - 1)
             expect(space.y).toBe(space.h - 48)
         } else {
-            expect(space.y).toBe(gap + Math.round(space.h * pct / 100))
-            expect(space.x).toBeGreaterThanOrEqual(gap + Math.round(space.w * pct / 100))
-            if (pct === 0) {
+            const p = pct ?? 0 // default 0
+            expect(space.y).toBe(gap + Math.round(space.h * p / 100))
+            expect(space.x).toBeGreaterThanOrEqual(gap + Math.round(space.w * p / 100))
+            if (p === 0) {
                 const scrollable = await page.evaluate(`(() => { const v = ${viewport()}; return v.scrollHeight - v.clientHeight })()`) as number
                 expect(scrollable).toBe(0) // the whole page fits: nothing to scroll
             }

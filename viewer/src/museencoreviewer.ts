@@ -1676,11 +1676,11 @@ html, body { margin: 0; padding: 0; background: #fff; }
     private updatePan(): void {
         const viewport = this.viewport
         // without a score nothing can be moved (the drop target must stay in view); the option overscrollPercent limits
-        // the space (not in MuseScore)
-        const pct = this.m_opts.overscrollPercent
+        // the space (not in MuseScore; default 0, 100 or more: like MuseScore's canvas, until MIN_VISIBLE is visible)
+        const pct = this.m_opts.overscrollPercent ?? 0
         const limit = (size: number): number => {
             const space = Math.max(0, size - MIN_VISIBLE - this.pageGap())
-            return pct === undefined || !Number.isFinite(pct) ? space : Math.min(space, Math.round(size * Math.max(0, pct) / 100))
+            return pct === Infinity ? space : Math.min(space, Math.round(size * Math.max(0, pct || 0) / 100))
         }
         const next = this.score ? {
             x: this.settings.viewMode === 'fit-width' ? 0 : limit(viewport.clientWidth),

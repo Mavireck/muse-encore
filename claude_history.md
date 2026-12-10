@@ -2148,6 +2148,7 @@
 ## 2026-12-09 — Viewer option overscrollPercent
 
 - `overscrollPercent` (MuseEncoreViewerOptions): updatePan() limits --pan-x/--pan-y to this percentage of the view's
-  width/height (0: the view stops at the page gap around the pages); without it the pages can still be moved until
-  MIN_VISIBLE of them is visible (MuseScore's canvas). The app (viewer/main.ts) shows it as a commented-out option.
+  width/height (0, the default: the view stops at the page gap around the pages); with 100 (or more) the pages can be
+  moved until MIN_VISIBLE of them is visible (MuseScore's canvas). The app (viewer/main.ts) shows it as a
+  commented-out option.
 - e2e test in test/e2e/webapps.e2e.ts (embed.html with the option).
