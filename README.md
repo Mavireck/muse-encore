@@ -65,6 +65,11 @@ Features that MuseEncore adds to MuseScore Studio, or that work differently:
   "Smooth panning" in the editor's settings still keeps the cursor in the middle of the continuous view. <br><br><img width="3076" height="951" alt="Screenshot 2026-11-07 at 07 48 15_2" src="https://github.com/user-attachments/assets/b5c17d88-5d30-437d-9dae-4a07e4473b3d" />
 
 
+* Viewer option `overscroll`: how far the pages can be moved (panned, scrolled) beyond their edges when they are
+  larger than the view (zoomed in). By default the viewer stops at the pages; a number allows this percentage of the
+  view; `true` lets the pages be moved, like on MuseScore's canvas, until only a strip of them is visible. Pages that
+  fit into the view (zoomed out) are centered and cannot be moved (unlike MuseScore). The editor keeps MuseScore's
+  behavior.
 * Space: in the editor, holding Space and dragging moves the score, and Shift+Space starts and stops the playback
   (both can be changed in the settings). In the viewer, Space starts and stops the playback, and holding Space while
   dragging moves the score.

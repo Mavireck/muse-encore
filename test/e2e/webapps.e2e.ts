@@ -188,7 +188,10 @@ describe.skipIf(!CHROME || !hasSubmodule).each(['viewer', 'editor'])('%s', (app)
         await openScore(page, 'amazing.mscz')
         expect(await text(page, 'title')).toBe('amazing')
         expect(await page.textContent(sel.pageInfo)).toBe('1 / 2')
-        expect(await pageCenterOffset(page)).toEqual([0, 0])
+        // the viewer (without the option overscroll) cannot move the pages: both pages together are centered
+        const [openX, openY] = await pageCenterOffset(page)
+        expect(openY).toBe(0)
+        expect(openX).toBe(app === 'viewer' ? await page.evaluate(() => -Math.round(($vqa('.page')[0].getBoundingClientRect().width + 24) / 2)) : 0)
 
         if (app !== 'viewer') {
             // the editor does not open the last score again (a large score or one that crashes it would open every time)
@@ -273,16 +276,23 @@ describe.skipIf(!CHROME || !hasSubmodule).each(['viewer', 'editor'])('%s', (app)
     it('moves the view beyond the pages and centers the first measure again; its page if the page fits', async () => {
         const { page, context } = await newPage()
         await openScore(page, 'amazing.mscz')
+        const start = await pageCenterOffset(page)
         await handDrag(page, app, 1500, 1200)
-        const moved = await page.evaluate(() => {
-            const v = $v('viewport')!.getBoundingClientRect()
-            const p = $vq('.page')!.getBoundingClientRect()
-            return [Math.round(v.right - p.left), Math.round(v.bottom - p.top)]
-        })
-        expect(moved).toEqual([48, 48]) // only a strip of the page stays visible
-        // the whole page fits into the view (the default zoom): the page is centered
+        if (editor) {
+            const moved = await page.evaluate(() => {
+                const v = $v('viewport')!.getBoundingClientRect()
+                const p = $vq('.page')!.getBoundingClientRect()
+                return [Math.round(v.right - p.left), Math.round(v.bottom - p.top)]
+            })
+            expect(moved).toEqual([48, 48]) // only a strip of the page stays visible
+        } else {
+            // the viewer (without the option overscroll): the pages fit into the view, they cannot be moved
+            expect(await pageCenterOffset(page)).toEqual(start)
+        }
+        // the whole page fits into the view (the default zoom): the page is centered (the viewer cannot move the pages:
+        // both pages together are centered)
         await page.click(sel.center)
-        expect(await pageCenterOffset(page)).toEqual([0, 0])
+        expect(await pageCenterOffset(page)).toEqual(editor ? [0, 0] : start)
         // zoomed in: without a selection the first measure, in the upper left part of the page
         await page.selectOption(sel.zoom, '200')
         await page.click(sel.center)
@@ -300,6 +310,43 @@ describe.skipIf(!CHROME || !hasSubmodule).each(['viewer', 'editor'])('%s', (app)
             const [x, y] = await pageCenterOffset(page)
             expect(Math.abs(x)).toBeLessThan(80)
             expect(Math.abs(y)).toBeGreaterThan(20)
+        }
+        await context.close()
+    }, 120000)
+
+    it.runIf(app === 'viewer').each([0, 25, true, undefined])('overscroll %s: zoomed-in pages can be moved beyond their edges by a part of the view', async (pct) => {
+        const { page, context } = await newPage()
+        const options = pct === undefined ? {} : { overscroll: pct }
+        await page.goto(`${base}embed.html?url=${encodeURIComponent(SCORE_HOST + 'amazing.mscz')}&options=${encodeURIComponent(JSON.stringify(options))}`)
+        const viewport = (): string => 'document.querySelector("#score1 .muse-encore-viewer").shadowRoot.getElementById("viewport")'
+        await page.waitForFunction(`!!${viewport()} && document.querySelector("#score1 .muse-encore-viewer").shadowRoot.querySelectorAll(".page").length > 0`, null, { timeout: 60000 })
+        await page.waitForTimeout(500)
+        // scrolled as far as possible to the left and the top: the space between the view's edge and the first page
+        const measure = async (): Promise<{ x: number; y: number; w: number; h: number; ph: number; scrollable: number }> => await page.evaluate(`(() => {
+            const v = ${viewport()}
+            v.scrollTo(0, 0)
+            const vr = v.getBoundingClientRect()
+            const p = v.querySelector('.page').getBoundingClientRect()
+            return { x: Math.round(p.left - vr.left), y: Math.round(p.top - vr.top), w: v.clientWidth, h: v.clientHeight, ph: Math.round(p.height), scrollable: v.scrollHeight - v.clientHeight }
+        })()`) as { x: number; y: number; w: number; h: number; ph: number; scrollable: number }
+        const gap = 24
+        // the whole page fits: it is centered, nothing to scroll
+        let space = await measure()
+        expect(Math.abs(space.y - (space.h - space.ph) / 2)).toBeLessThanOrEqual(1)
+        expect(space.scrollable).toBe(0)
+        // zoomed in: the pages are larger than the view
+        for (let i = 0; i < 3; ++i) {
+            await page.evaluate('document.querySelector("#score1 .muse-encore-viewer").shadowRoot.getElementById("zoom-in").click()')
+            await page.waitForTimeout(300)
+        }
+        space = await measure()
+        if (pct === true) {
+            expect(space.x).toBe(space.w - 48)
+            expect(space.y).toBe(space.h - 48)
+        } else {
+            const p = (pct as number | undefined) ?? 0 // default: not at all
+            expect(space.y).toBe(gap + Math.round(space.h * p / 100))
+            expect(space.x).toBe(gap + Math.round(space.w * p / 100))
         }
         await context.close()
     }, 120000)
@@ -385,8 +432,9 @@ describe.skipIf(!CHROME || !hasSubmodule).each(['viewer', 'editor'])('%s', (app)
         const paused = await text(page, 'play-time')
         await page.waitForTimeout(500)
         expect(await text(page, 'play-time')).toBe(paused)
-        // the center button: zoomed in, the measure of the paused position, after the rewind the first measure
-        await page.selectOption('#zoom', '200')
+        // the center button: zoomed in, the measure of the paused position, after the rewind the first measure (zoomed in
+        // so far that both can be centered without moving the page beyond its edges: the option overscroll)
+        await page.selectOption('#zoom', '400')
         await page.click('#center')
         const pausedOffset = await pageCenterOffset(page)
         await page.click('#rewind')
