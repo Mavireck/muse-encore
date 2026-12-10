@@ -1278,6 +1278,8 @@ html, body { margin: 0; padding: 0; background: #fff; }
             }
         }
         this.updateZoomSelect()
+        // the pages' size decides whether they can be moved beyond their edges (option overscroll)
+        this.updatePan()
         this.scheduleRender(120)
     }
 
@@ -1585,8 +1587,12 @@ html, body { margin: 0; padding: 0; background: #fff; }
         if (!this.pages.length) {
             return 0
         }
-        const r = this.viewport.getBoundingClientRect()
+        const viewport = this.viewport
+        const r = viewport.getBoundingClientRect()
         const horizontal = this.settings.orientation === 'horizontal'
+        // scrolled to the end (the last pages cannot be moved further, see the option overscroll): ties go to the last one
+        const scrollEnd = horizontal ? viewport.scrollWidth - viewport.clientWidth : viewport.scrollHeight - viewport.clientHeight
+        const atEnd = scrollEnd > 0 && (horizontal ? viewport.scrollLeft : viewport.scrollTop) >= scrollEnd - 1
         let best = 0
         let bestDist = Infinity
         for (const c of this.pages) {
@@ -1596,7 +1602,7 @@ html, body { margin: 0; padding: 0; background: #fff; }
                 ? Math.min(cr.right, r.right) - Math.max(cr.left, r.left)
                 : Math.min(cr.bottom, r.bottom) - Math.max(cr.top, r.top)
             const dist = -visibleLen
-            if (dist < bestDist - 1) {
+            if (atEnd ? dist <= bestDist + 1 : dist < bestDist - 1) {
                 bestDist = dist
                 best = Number(c.dataset.page)
             }
@@ -1672,19 +1678,40 @@ html, body { margin: 0; padding: 0; background: #fff; }
         return parseFloat(getComputedStyle(this.root).getPropertyValue('--page-gap')) || 24
     }
 
+    /** the size of all pages together (without the space around them) */
+    private pagesExtent(): { width: number; height: number } {
+        let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity
+        for (const el of this.pagesDiv.querySelectorAll<HTMLElement>('.page')) {
+            const rect = el.getBoundingClientRect()
+            l = Math.min(l, rect.left)
+            t = Math.min(t, rect.top)
+            r = Math.max(r, rect.right)
+            b = Math.max(b, rect.bottom)
+        }
+        return r < l ? { width: 0, height: 0 } : { width: r - l, height: b - t }
+    }
+
     /** sets the space around the pages; the view keeps showing the same part of the pages */
     private updatePan(): void {
         const viewport = this.viewport
-        // without a score nothing can be moved (the drop target must stay in view); the option overscrollPercent limits
-        // the space (not in MuseScore; default 0, 100 or more: like MuseScore's canvas, until MIN_VISIBLE is visible)
-        const pct = this.m_opts.overscrollPercent ?? 0
-        const limit = (size: number): number => {
-            const space = Math.max(0, size - MIN_VISIBLE - this.pageGap())
-            return pct === Infinity ? space : Math.min(space, Math.round(size * Math.max(0, pct || 0) / 100))
+        // without a score nothing can be moved (the drop target must stay in view). Like MuseScore's canvas the pages
+        // can be moved until MIN_VISIBLE of them is visible; the option overscroll (not in MuseScore) limits this in a
+        // direction in which the pages do not fit into the view (zoomed in): to a percentage of the view, by default
+        // to nothing; true: no limit. Pages that fit can still be moved freely (e.g. to center one of them).
+        const overscroll = this.m_opts.overscroll
+        const pct = Math.max(0, Number(overscroll) || 0)
+        const gap = this.pageGap()
+        const content = overscroll === true ? undefined : this.pagesExtent()
+        const limit = (size: number, contentSize: number | undefined): number => {
+            const space = Math.max(0, size - MIN_VISIBLE - gap)
+            if (contentSize === undefined || contentSize + 2 * gap <= size) {
+                return space
+            }
+            return Math.min(space, Math.round(size * pct / 100))
         }
         const next = this.score ? {
-            x: this.settings.viewMode === 'fit-width' ? 0 : limit(viewport.clientWidth),
-            y: limit(viewport.clientHeight),
+            x: this.settings.viewMode === 'fit-width' ? 0 : limit(viewport.clientWidth, content?.width),
+            y: limit(viewport.clientHeight, content?.height),
         } : { x: 0, y: 0 }
         if (next.x === this.pan.x && next.y === this.pan.y) {
             return

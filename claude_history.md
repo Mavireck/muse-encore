@@ -2145,10 +2145,13 @@
 - With MuseScore 4.7.7: compare:all without regressions (mean 3.77% over 867 pages), compare:mscx 807/839 main files
   and 834/839 styles identical, compare:musicxml 50 identical and 793 identical apart from layout values (of 850).
 
-## 2026-12-09 — Viewer option overscrollPercent
+## 2026-12-09 — Viewer option overscroll
 
-- `overscrollPercent` (MuseEncoreViewerOptions): updatePan() limits --pan-x/--pan-y to this percentage of the view's
-  width/height (0, the default: the view stops at the page gap around the pages); with 100 (or more) the pages can be
-  moved until MIN_VISIBLE of them is visible (MuseScore's canvas). The app (viewer/main.ts) shows it as a
-  commented-out option.
+- `overscroll` (MuseEncoreViewerOptions): updatePan() sets --pan-x/--pan-y. In a direction in which the pages do not
+  fit into the view (pagesExtent(); applyZoom() calls updatePan()) the space beyond the page gap is limited: default
+  (undefined, 0) to nothing (a change: the viewer used to behave like MuseScore's canvas), a number to this percentage
+  of the view's width/height, `true`: not limited (MuseScore's canvas, until MIN_VISIBLE of the pages is visible). In
+  a direction in which the pages fit they can be moved like on MuseScore's canvas (centering a page). The app
+  (viewer/main.ts) shows it as a commented-out option, the package example's configurator as a checkbox; the
+  editor's score view is not affected.
 - e2e test in test/e2e/webapps.e2e.ts (embed.html with the option).

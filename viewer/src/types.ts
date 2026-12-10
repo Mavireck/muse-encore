@@ -60,11 +60,13 @@ export interface MuseEncoreViewerOptions {
     /** facing pages, odd page numbers on the right; default false */
     twoPages?: boolean
     /**
-     * how far the pages can be moved (panned, scrolled) beyond their edges, in percent of the view's width (left and
-     * right) and height (above and below): 0 stops at the pages (and the gap around them), 50 allows half a view,
-     * 100 is MuseScore's canvas (until only a strip of the pages is visible). Default 0
+     * how far the pages can be moved (panned, scrolled) beyond their edges in a direction in which they do not fit
+     * into the view (zoomed in): a percentage of the view's width (left and right) and height (above and below), e.g.
+     * 50 allows half a view; true: like MuseScore's canvas, until only a strip of the pages is visible. Default
+     * (undefined, 0): not at all, the view stops at the pages (and the gap around them). In a direction in which the
+     * pages fit they can always be moved like on MuseScore's canvas (e.g. to center a page).
      */
-    overscrollPercent?: number
+    overscroll?: number | true
     /** the toolbar groups to show */
     toolbarGroups?: MuseEncoreViewerToolbarGroups
     /**

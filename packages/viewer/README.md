@@ -59,7 +59,7 @@ const viewer = applyMuseEncoreViewer(targetElement, pathToMuseScoreFile, {
     continuousView: false,        // 'horizontal', 'vertical', 'window-fit'; false: the page view
     pageOrientation: 'horizontal',// the pages of the page view side by side, or 'vertical'
     twoPages: false,              // facing pages, odd page numbers on the right
-    overscrollPercent: 0,         // how far the pages can be moved beyond their edges, in % of the view (0: not at all; 100: until only a strip is visible, like MuseScore)
+    overscroll: undefined,        // how far zoomed-in pages can be moved beyond their edges: % of the view, true: until only a strip is visible (like MuseScore); default: not at all
     toolbarGroups: {
         pageNavigation: true,     // previous / next page, page indicator
         pageView: true,           // view mode (page / continuous views) and page layout
