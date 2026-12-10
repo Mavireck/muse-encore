@@ -2147,11 +2147,11 @@
 
 ## 2026-12-09 — Viewer option overscroll
 
-- `overscroll` (MuseEncoreViewerOptions): updatePan() sets --pan-x/--pan-y. In a direction in which the pages do not
-  fit into the view (pagesExtent(); applyZoom() calls updatePan()) the space beyond the page gap is limited: default
-  (undefined, 0) to nothing (a change: the viewer used to behave like MuseScore's canvas), a number to this percentage
-  of the view's width/height, `true`: not limited (MuseScore's canvas, until MIN_VISIBLE of the pages is visible). In
-  a direction in which the pages fit they can be moved like on MuseScore's canvas (centering a page). The app
-  (viewer/main.ts) shows it as a commented-out option, the package example's configurator as a checkbox; the
-  editor's score view is not affected.
+- `overscroll` (MuseEncoreViewerOptions): updatePan() sets --pan-x/--pan-y. Default (undefined, 0): no space beyond the
+  page gap (a change: the viewer used to behave like MuseScore's canvas). A number: in a direction in which the pages
+  do not fit into the view (pagesExtent(); applyZoom() calls updatePan()) this percentage of the view's width/height;
+  `true`: there MuseScore's canvas (until MIN_VISIBLE of the pages is visible). In a direction in which the pages fit
+  nothing (they stay centered; the center button can't center one of two pages side by side). currentPageIdx(): at the
+  end of the scroll range ties go to the last page (End shows the last page). The app (viewer/main.ts) shows the
+  option commented out, the package example's configurator as a checkbox; the editor's score view is not affected.
 - e2e test in test/e2e/webapps.e2e.ts (embed.html with the option).

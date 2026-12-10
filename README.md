@@ -68,8 +68,7 @@ Features that MuseEncore adds to MuseScore Studio, or that work differently:
 * Viewer option `overscroll`: how far the pages can be moved (panned, scrolled) beyond their edges when they are
   larger than the view (zoomed in). By default the viewer stops at the pages; a number allows this percentage of the
   view; `true` lets the pages be moved, like on MuseScore's canvas, until only a strip of them is visible. Pages that
-  fit into the view can always be moved like in MuseScore (e.g. to center a page). The editor keeps MuseScore's
-  behavior.
+  fit into the view are not moved beyond their edges (unlike MuseScore). The editor keeps MuseScore's behavior.
 * Space: in the editor, holding Space and dragging moves the score, and Shift+Space starts and stops the playback
   (both can be changed in the settings). In the viewer, Space starts and stops the playback, and holding Space while
   dragging moves the score.

@@ -1694,24 +1694,23 @@ html, body { margin: 0; padding: 0; background: #fff; }
     /** sets the space around the pages; the view keeps showing the same part of the pages */
     private updatePan(): void {
         const viewport = this.viewport
-        // without a score nothing can be moved (the drop target must stay in view). Like MuseScore's canvas the pages
-        // can be moved until MIN_VISIBLE of them is visible; the option overscroll (not in MuseScore) limits this in a
-        // direction in which the pages do not fit into the view (zoomed in): to a percentage of the view, by default
-        // to nothing; true: no limit. Pages that fit can still be moved freely (e.g. to center one of them).
+        // without a score nothing can be moved (the drop target must stay in view). The option overscroll (not in
+        // MuseScore): in a direction in which the pages do not fit into the view (zoomed in) they can be moved beyond
+        // their edges by a percentage of the view, or with true like on MuseScore's canvas, until MIN_VISIBLE of them
+        // is visible; by default not at all. In a direction in which they fit they stay centered.
         const overscroll = this.m_opts.overscroll
-        const pct = Math.max(0, Number(overscroll) || 0)
+        const content = overscroll ? this.pagesExtent() : undefined
         const gap = this.pageGap()
-        const content = overscroll === true ? undefined : this.pagesExtent()
-        const limit = (size: number, contentSize: number | undefined): number => {
-            const space = Math.max(0, size - MIN_VISIBLE - gap)
-            if (contentSize === undefined || contentSize + 2 * gap <= size) {
-                return space
+        const limit = (size: number, contentSize: number): number => {
+            if (contentSize + 2 * gap <= size) {
+                return 0
             }
-            return Math.min(space, Math.round(size * pct / 100))
+            const space = Math.max(0, size - MIN_VISIBLE - gap)
+            return overscroll === true ? space : Math.min(space, Math.round(size * Math.max(0, Number(overscroll) || 0) / 100))
         }
-        const next = this.score ? {
-            x: this.settings.viewMode === 'fit-width' ? 0 : limit(viewport.clientWidth, content?.width),
-            y: limit(viewport.clientHeight, content?.height),
+        const next = this.score && content ? {
+            x: this.settings.viewMode === 'fit-width' ? 0 : limit(viewport.clientWidth, content.width),
+            y: limit(viewport.clientHeight, content.height),
         } : { x: 0, y: 0 }
         if (next.x === this.pan.x && next.y === this.pan.y) {
             return
