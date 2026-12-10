@@ -3,7 +3,8 @@
  * Run by `npm install` (the "prepare" script): makes `git pull`, `checkout`, `switch` and `reset` of this clone also
  * check out the MuseScore submodule at the commit the branch records, so that it cannot stay at an older reference
  * version. A repository cannot ship its own git config, therefore it is set here in the clone's .git/config.
- * `git push` does not recurse: the submodule is upstream MuseScore, nothing to push there.
+ * `git fetch` (and pull) fetches the submodule only when the fetched commits move it (submodule.recurse alone would
+ * fetch the large MuseScore repository every time); `git push` does not recurse: nothing to push to upstream MuseScore.
  */
 import { execFileSync } from "node:child_process";
 
@@ -18,4 +19,5 @@ try {
 }
 
 git("config", "submodule.recurse", "true");
+git("config", "fetch.recurseSubmodules", "on-demand");
 git("config", "push.recurseSubmodules", "no");
