@@ -2152,6 +2152,9 @@
   `setShownInstruments()`: Part.setShow (the eye of MuseScore's Instruments panel), layoutScore, buildPages(true). Hidden
   instruments are still played (as in MuseScore); the choice is not saved and a new score starts with the file's.
   API `instruments()` / `setShownInstruments(indices | null)`.
+- While only some instruments are shown (also when the file hides some), the button is marked like a pressed toggle
+  (class `on`, set by updateControls(); not aria-pressed: the button opens a dialog). The package example's configurator
+  has the `instruments` checkbox.
 - e2e tests in test/e2e/webapps.e2e.ts (viewer).
 
 ## 2026-12-09 — Viewer option overscroll

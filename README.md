@@ -67,7 +67,7 @@ Features that MuseEncore adds to MuseScore Studio, or that work differently:
 
 * Viewer: the Instruments button lists the score's instruments with checkboxes and "Select all" / "Unselect all" to
   choose the instruments shown (like the eye of MuseScore's Instruments panel; the score is laid out again; hidden
-  instruments are still played; not saved). Toolbar group `instruments`, API `instruments()` / `setShownInstruments()`.
+  instruments are still played; not saved; the button is marked while only some are shown). Toolbar group `instruments`, API `instruments()` / `setShownInstruments()`.
 * Viewer option `overscroll`: how far the pages can be moved (panned, scrolled) beyond their edges when they are
   larger than the view (zoomed in). By default the viewer stops at the pages; a number allows this percentage of the
   view; `true` lets the pages be moved, like on MuseScore's canvas, until only a strip of them is visible. Pages that

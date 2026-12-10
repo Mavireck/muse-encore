@@ -320,6 +320,7 @@ describe.skipIf(!CHROME || !hasSubmodule).each(['viewer', 'editor'])('%s', (app)
         const boxes = (): Promise<boolean[]> => page.evaluate(() =>
             $vqa('#instruments-list input[type="checkbox"]').map(b => (b as HTMLInputElement).checked))
         const pagesBefore = await page.evaluate(() => $vqa('.page').length)
+        expect((await page.evaluate(() => $v('instruments')!.classList.contains('on')))).toBe(false) // all shown: not marked
         await page.click('#instruments')
         expect(await page.evaluate(() => ($v('instruments-dialog') as HTMLDialogElement).open)).toBe(true)
         const all = await boxes()
@@ -340,6 +341,7 @@ describe.skipIf(!CHROME || !hasSubmodule).each(['viewer', 'editor'])('%s', (app)
         await page.waitForFunction((n) => $v('status')!.textContent!.includes(`1 of ${n} instruments shown`), all.length, { timeout: 60000 })
         await page.waitForFunction(() => $v('busy')!.hidden)
         expect(await page.evaluate(() => $vqa('.page').length)).toBeLessThanOrEqual(pagesBefore)
+        expect((await page.evaluate(() => $v('instruments')!.classList.contains('on')))).toBe(true) // only some shown: marked like a pressed button
         // the dialog shows the instruments shown; Cancel changes nothing
         await page.click('#instruments')
         expect(await boxes()).toEqual(all.map((_, i) => i === 0))
@@ -351,6 +353,7 @@ describe.skipIf(!CHROME || !hasSubmodule).each(['viewer', 'editor'])('%s', (app)
         await page.click('#instruments-all')
         await page.click('#instruments-ok')
         await page.waitForFunction((n) => $v('status')!.textContent!.includes(`${n} of ${n} instruments shown`), all.length, { timeout: 60000 })
+        expect((await page.evaluate(() => $v('instruments')!.classList.contains('on')))).toBe(false)
         await context.close()
     }, 120000)
 

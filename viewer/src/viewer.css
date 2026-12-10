@@ -140,7 +140,7 @@ button.icon.text { font-family: inherit; font-weight: 600; font-size: 14px; }
 button.icon:hover:not(:disabled) { background: var(--hover); }
 button.icon:active:not(:disabled) { background: var(--active); }
 button.icon:disabled { opacity: .35; cursor: default; }
-button.icon[aria-pressed="true"], button.icon[aria-checked="true"] { background: var(--active); color: var(--accent); }
+button.icon[aria-pressed="true"], button.icon[aria-checked="true"], button.icon.on { background: var(--active); color: var(--accent); }
 
 #viewport:focus { outline: none; }
 

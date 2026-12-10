@@ -1642,6 +1642,8 @@ html, body { margin: 0; padding: 0; background: #fff; }
             b.disabled = !has
         }
         this.playPosition.disabled = !has
+        // marked like a pressed button while only some of the instruments are shown
+        btn.instruments.classList.toggle('on', !!this.score?.parts().some(p => !p.show()))
         // the continuous views have one page: no page layout
         btn.layoutH.disabled = btn.layoutV.disabled = !has || !pageView
         // nor page navigation or centering of a page
