@@ -115,7 +115,7 @@ Tested on desktop with latest versions of:
 
 ```sh
 git clone --recurse-submodules <repository>
-npm install
+npm install               # also sets submodule.recurse: pull/checkout update the MuseScore submodule
 npm run dev:viewer        # viewer
 npm run dev:editor        # editor
 npm test                  # library tests
