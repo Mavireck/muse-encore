@@ -1183,10 +1183,10 @@ html, body { margin: 0; padding: 0; background: #fff; }
         return [...this.instrumentsList.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')]
     }
 
-    /** "Select all" while some are not checked; at least one instrument must be shown */
+    /** "Select all" / "Unselect all" (when all are checked); at least one instrument must be shown */
     private updateInstrumentsDialog(): void {
         const boxes = this.instrumentBoxes()
-        this.btn.instrumentsAll.disabled = boxes.every(b => b.checked)
+        this.btn.instrumentsAll.textContent = boxes.every(b => b.checked) ? 'Unselect all' : 'Select all'
         this.btn.instrumentsOk.disabled = !boxes.some(b => b.checked)
     }
 
@@ -2569,11 +2569,15 @@ html, body { margin: 0; padding: 0; background: #fff; }
         on(btn.midiSettings, 'click', () => this.midiDialog.showModal())
         on(btn.instruments, 'click', () => this.showInstrumentsDialog())
         on(btn.instrumentsAll, 'click', () => {
-            for (const b of this.instrumentBoxes()) {
-                b.checked = true
+            const boxes = this.instrumentBoxes()
+            const all = boxes.every(b => b.checked)
+            for (const b of boxes) {
+                b.checked = !all
             }
             this.updateInstrumentsDialog()
-            btn.instrumentsOk.focus() // the disabled button lost the focus
+            // all checked: OK (Enter); none: the first checkbox, to check the instruments to show
+            const focus = all ? boxes[0] : btn.instrumentsOk
+            focus?.focus()
         })
         on(this.instrumentsList, 'change', () => this.updateInstrumentsDialog())
         // Enter on a checkbox (outside the dialog's form) confirms like OK

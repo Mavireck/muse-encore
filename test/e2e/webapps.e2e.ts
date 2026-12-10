@@ -314,7 +314,7 @@ describe.skipIf(!CHROME || !hasSubmodule).each(['viewer', 'editor'])('%s', (app)
         await context.close()
     }, 120000)
 
-    it.runIf(app === 'viewer')('chooses the instruments shown, with Select all; Enter is OK', async () => {
+    it.runIf(app === 'viewer')('chooses the instruments shown, with Select all / Unselect all; Enter is OK', async () => {
         const { page, context } = await newPage()
         await openScore(page, 'parts.mscz')
         const boxes = (): Promise<boolean[]> => page.evaluate(() =>
@@ -331,20 +331,18 @@ describe.skipIf(!CHROME || !hasSubmodule).each(['viewer', 'editor'])('%s', (app)
         const all = await boxes()
         expect(all.length).toBeGreaterThan(1)
         expect(all.every(Boolean)).toBe(true)
-        expect(await page.isDisabled('#instruments-all')).toBe(true) // all checked: nothing to select
-        // uncheck all but the first one; with none checked, OK is disabled
-        for (let i = 2; i <= all.length; ++i) {
-            await page.click(`#instruments-list li:nth-child(${i}) input`)
-        }
-        expect(await page.isDisabled('#instruments-all')).toBe(false)
-        await page.click('#instruments-list li:first-child input')
+        // all checked: Unselect all; with none checked, OK is disabled
+        expect(await text(page, 'instruments-all')).toBe('Unselect all')
+        await page.click('#instruments-all')
+        expect((await boxes()).some(Boolean)).toBe(false)
+        expect(await text(page, 'instruments-all')).toBe('Select all')
         expect(await page.isDisabled('#instruments-ok')).toBe(true) // at least one instrument
         await page.click('#instruments-all')
         expect((await boxes()).every(Boolean)).toBe(true)
-        expect(await page.isDisabled('#instruments-all')).toBe(true)
-        for (let i = 2; i <= all.length; ++i) {
-            await page.click(`#instruments-list li:nth-child(${i}) input`)
-        }
+        await page.click('#instruments-all')
+        await page.click('#instruments-list li:first-child input')
+        expect(await page.isDisabled('#instruments-ok')).toBe(false)
+        expect(await text(page, 'instruments-all')).toBe('Select all')
         // Enter on a checkbox confirms like OK
         await page.focus('#instruments-list li:first-child input')
         await page.keyboard.press('Enter')

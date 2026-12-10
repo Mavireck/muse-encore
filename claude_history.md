@@ -2148,7 +2148,7 @@
 ## 2026-12-09 — Viewer: choose the instruments shown
 
 - Toolbar group `instruments` (the app shows it): the Instruments dialog lists the parts (diffInstruments) with
-  checkboxes and "Select all" (left; disabled when all are checked) / Cancel / OK (disabled when none is checked;
+  checkboxes and "Select all" (left; "Unselect all" when all are checked) / Cancel / OK (disabled when none is checked;
   it has the focus, so Enter confirms, also on a checkbox); OK calls
   `setShownInstruments()`: Part.setShow (the eye of MuseScore's Instruments panel), layoutScore, buildPages(true). Hidden
   instruments are still played (as in MuseScore); the choice is not saved and a new score starts with the file's.
