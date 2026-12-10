@@ -22,6 +22,9 @@ const viewer = new MuseEncoreViewer(app, null, {
     keyboardShortcuts: true,
     showStatusBar: true,
     autoFocus: true,
+    // how far the pages can be moved beyond their edges when they do not fit into the view (zoomed in): a percentage
+    // of the view, or true: like MuseScore, until only a strip of the pages is visible (default: not at all)
+    // overscroll: true,
     viewSettings: loadSettings({ zoom: 'whole-page', orientation: 'horizontal', spread: false, viewMode: 'page' }),
     onViewSettingsChange: saveSettings,
     onFileOpened: (name, data) => {

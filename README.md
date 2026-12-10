@@ -68,6 +68,11 @@ Features that MuseEncore adds to MuseScore Studio, or that work differently:
 * Viewer: the Instruments button lists the score's instruments with checkboxes and "Select all" / "Unselect all" to
   choose the instruments shown (like the eye of MuseScore's Instruments panel; the score is laid out again; hidden
   instruments are still played; not saved). Toolbar group `instruments`, API `instruments()` / `setShownInstruments()`.
+* Viewer option `overscroll`: how far the pages can be moved (panned, scrolled) beyond their edges when they are
+  larger than the view (zoomed in). By default the viewer stops at the pages; a number allows this percentage of the
+  view; `true` lets the pages be moved, like on MuseScore's canvas, until only a strip of them is visible. Pages that
+  fit into the view (zoomed out) are centered and cannot be moved (unlike MuseScore). The editor keeps MuseScore's
+  behavior.
 * Space: in the editor, holding Space and dragging moves the score, and Shift+Space starts and stops the playback
   (both can be changed in the settings). In the viewer, Space starts and stops the playback, and holding Space while
   dragging moves the score.
@@ -113,7 +118,7 @@ Tested on desktop with latest versions of:
 
 ```sh
 git clone --recurse-submodules <repository>
-npm install
+npm install               # also sets submodule.recurse: pull/checkout update the MuseScore submodule
 npm run dev:viewer        # viewer
 npm run dev:editor        # editor
 npm test                  # library tests
