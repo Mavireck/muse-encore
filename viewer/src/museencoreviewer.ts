@@ -336,9 +336,8 @@ function template(appTitle: string): string {
 <dialog id="instruments-dialog" class="instruments-dialog" aria-labelledby="instruments-title">
     <h2 id="instruments-title">Instruments</h2>
     <p class="muted">Choose the instruments to show.</p>
-    <button id="instruments-all" type="button" class="secondary">Unselect all</button>
     <ul id="instruments-list" class="instruments-list"></ul>
-    <form method="dialog" class="dialog-buttons"><button value="cancel" class="secondary">Cancel</button><button id="instruments-ok" value="ok" class="primary">OK</button></form>
+    <form method="dialog" class="dialog-buttons"><button id="instruments-all" type="button" class="secondary">Select all</button><button value="cancel" class="secondary">Cancel</button><button id="instruments-ok" value="ok" class="primary" autofocus>OK</button></form>
 </dialog>
 
 <dialog id="about-dialog" class="about" aria-label="About MuseEncore Viewer">
@@ -1177,16 +1176,17 @@ html, body { margin: 0; padding: 0; background: #fff; }
         this.updateInstrumentsDialog()
         this.instrumentsDialog.returnValue = ''
         this.instrumentsDialog.showModal()
+        this.btn.instrumentsOk.focus() // Enter: OK
     }
 
     private instrumentBoxes(): HTMLInputElement[] {
         return [...this.instrumentsList.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')]
     }
 
-    /** "Select all" / "Unselect all"; at least one instrument must be shown */
+    /** "Select all" while some are not checked; at least one instrument must be shown */
     private updateInstrumentsDialog(): void {
         const boxes = this.instrumentBoxes()
-        this.btn.instrumentsAll.textContent = boxes.every(b => b.checked) ? 'Unselect all' : 'Select all'
+        this.btn.instrumentsAll.disabled = boxes.every(b => b.checked)
         this.btn.instrumentsOk.disabled = !boxes.some(b => b.checked)
     }
 
@@ -2569,14 +2569,20 @@ html, body { margin: 0; padding: 0; background: #fff; }
         on(btn.midiSettings, 'click', () => this.midiDialog.showModal())
         on(btn.instruments, 'click', () => this.showInstrumentsDialog())
         on(btn.instrumentsAll, 'click', () => {
-            const boxes = this.instrumentBoxes()
-            const all = boxes.every(b => b.checked)
-            for (const b of boxes) {
-                b.checked = !all
+            for (const b of this.instrumentBoxes()) {
+                b.checked = true
             }
             this.updateInstrumentsDialog()
+            btn.instrumentsOk.focus() // the disabled button lost the focus
         })
         on(this.instrumentsList, 'change', () => this.updateInstrumentsDialog())
+        // Enter on a checkbox (outside the dialog's form) confirms like OK
+        on(this.instrumentsList, 'keydown', (e) => {
+            if ((e as KeyboardEvent).key === 'Enter' && !btn.instrumentsOk.disabled) {
+                e.preventDefault()
+                this.instrumentsDialog.close('ok')
+            }
+        })
         on(this.instrumentsDialog, 'close', () => {
             viewport.focus({ preventScroll: true })
             if (this.instrumentsDialog.returnValue === 'ok') {

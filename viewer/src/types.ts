@@ -41,7 +41,7 @@ export interface MuseEncoreViewerToolbarGroups {
     compare?: boolean
     /**
      * the instruments button (not in MuseScore's viewer): a list of the score's instruments with checkboxes and
-     * "Select all" / "Unselect all", to choose the instruments that are shown (the score is laid out again; hidden
+     * "Select all", to choose the instruments that are shown (the score is laid out again; hidden
      * instruments are still played, like in MuseScore); default false
      */
     instruments?: boolean

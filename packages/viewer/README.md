@@ -64,7 +64,7 @@ const viewer = applyMuseEncoreViewer(targetElement, pathToMuseScoreFile, {
         pageNavigation: true,     // previous / next page, page indicator
         pageView: true,           // view mode (page / continuous views) and page layout
         zoom: true,               // zoom in / out, zoom levels, center measure
-        instruments: false,       // the Instruments button: choose the instruments shown (checkboxes, Select all / Unselect all)
+        instruments: false,       // the Instruments button: choose the instruments shown (checkboxes, Select all)
         playback: false,          // play / pause, rewind, play position, the mixer (volume, pan, mute, solo per track)
         speedAndMetronome: false, // with playback: the speed (tempo, 10-300 %), the metronome and the count-in
         compare: false,           // compare with another score (side by side with the differences marked, split screen, overlay)
